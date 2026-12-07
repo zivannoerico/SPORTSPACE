@@ -90,29 +90,105 @@ export function initVenueCatalog() {
     document.querySelectorAll('[data-gallery-thumb]').forEach((thumb) => {
         thumb.addEventListener('click', () => {
             if (!mainImg) return;
-            mainImg.src = thumb.dataset.galleryThumb;
-            document.querySelectorAll('[data-gallery-thumb]').forEach((t) => {
-                t.classList.toggle('ring-2', t === thumb);
-                t.classList.toggle('ring-deep', t === thumb);
-            });
+            const prevSrc = mainImg.src;
+            const nextSrc = thumb.dataset.galleryThumb;
+            if (!nextSrc || prevSrc === nextSrc) return;
+            mainImg.src = nextSrc;
+            const thumbImg = thumb.querySelector('img');
+            if (thumbImg) thumbImg.src = prevSrc;
+            thumb.dataset.galleryThumb = prevSrc;
         });
     });
 
-    // 3. /venues/{slug} interactive slot / package selector (syncs with sidebar select)
+    // 3. /venues/{slug} interactive court/package & time-slot sync with sidebar summary
     const optionBtns = [...document.querySelectorAll('[data-booking-option]')];
+    const courtCards = [...document.querySelectorAll('[data-court-card]')];
     const sidebarSelect = document.getElementById('gym_plan') || document.getElementById('court_select');
+    const priceEl = document.querySelector('[data-booking-price]');
+    const unitEl = document.querySelector('[data-booking-unit]');
+
+    const applyCourtSelection = (idx) => {
+        optionBtns.forEach((b, i) => {
+            const active = i === idx;
+            b.dataset.selected = String(active);
+            b.setAttribute('aria-pressed', String(active));
+            const labelEl = b.querySelector('[data-option-btn-text]');
+            if (labelEl) {
+                const isGymPlan = Boolean(document.getElementById('gym_plan'));
+                labelEl.textContent = active
+                    ? (isGymPlan ? 'Paket Dipilih' : 'Dipilih')
+                    : (isGymPlan ? 'Pilih Paket' : 'Pilih Lapangan');
+            }
+            if (active) {
+                if (priceEl && b.dataset.optionPrice) priceEl.textContent = b.dataset.optionPrice;
+                if (unitEl && b.dataset.optionUnit) unitEl.textContent = `/ ${b.dataset.optionUnit}`;
+            }
+        });
+
+        courtCards.forEach((card, i) => {
+            const active = i === idx;
+            card.dataset.selected = String(active);
+            card.classList.toggle('border-forest', active);
+            card.classList.toggle('bg-sport/12', active);
+            card.classList.toggle('ring-1', active);
+            card.classList.toggle('ring-forest/20', active);
+            card.classList.toggle('border-line', !active);
+            card.classList.toggle('bg-white', !active);
+        });
+
+        if (sidebarSelect && sidebarSelect.options[idx]) {
+            sidebarSelect.selectedIndex = idx;
+        }
+    };
+
     if (optionBtns.length) {
         optionBtns.forEach((btn, idx) => {
-            btn.addEventListener('click', () => {
-                optionBtns.forEach((b) => {
-                    const active = b === btn;
-                    b.dataset.selected = String(active);
-                    b.setAttribute('aria-pressed', String(active));
-                });
-                if (sidebarSelect && sidebarSelect.options[idx]) {
-                    sidebarSelect.selectedIndex = idx;
-                }
-            });
+            btn.addEventListener('click', () => applyCourtSelection(idx));
+        });
+        sidebarSelect?.addEventListener('change', () => {
+            applyCourtSelection(sidebarSelect.selectedIndex);
+        });
+    }
+
+    // 4. /venues/{slug} time-slot selection sync
+    const slotBtns = [...document.querySelectorAll('[data-time-slot]')];
+    const slotSelect = document.getElementById('slot_select');
+
+    const applySlotSelection = (slotValue) => {
+        slotBtns.forEach((btn) => {
+            const active = btn.dataset.timeSlot === slotValue;
+            btn.dataset.selected = String(active);
+            btn.setAttribute('aria-pressed', String(active));
+            const sub = btn.querySelector('span:last-child');
+            if (sub) sub.textContent = active ? 'Dipilih' : 'Tersedia';
+        });
+        if (slotSelect) slotSelect.value = slotValue;
+    };
+
+    if (slotBtns.length) {
+        slotBtns.forEach((btn) => {
+            btn.addEventListener('click', () => applySlotSelection(btn.dataset.timeSlot));
+        });
+        slotSelect?.addEventListener('change', () => applySlotSelection(slotSelect.value));
+    }
+
+    // 5. /venues/{slug} schedule date <-> sidebar booking_date sync
+    const schedDate = document.querySelector('[data-schedule-date]');
+    const sideDate = document.getElementById('booking_date');
+    if (schedDate && sideDate) {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+        schedDate.min = today;
+        sideDate.min = today;
+        if (!schedDate.value) schedDate.value = today;
+        if (!sideDate.value) sideDate.value = today;
+
+        schedDate.addEventListener('change', () => {
+            sideDate.value = schedDate.value;
+        });
+        sideDate.addEventListener('change', () => {
+            schedDate.value = sideDate.value;
         });
     }
 }

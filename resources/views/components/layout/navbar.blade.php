@@ -7,7 +7,7 @@
     ];
 @endphp
 
-<header data-navbar class="sticky top-0 z-40 border-b border-transparent bg-paper/95 backdrop-blur transition-colors data-[scrolled]:border-line">
+<header data-navbar class="sticky top-0 z-40 border-b border-transparent bg-paper/95 backdrop-blur transition-[border-color,box-shadow] duration-200 data-[scrolled]:border-line data-[scrolled]:shadow-[0_6px_24px_-18px_rgba(20,37,31,0.35)]">
     <div class="page-container flex h-16 items-center justify-between gap-6">
         <x-brand.logo />
 

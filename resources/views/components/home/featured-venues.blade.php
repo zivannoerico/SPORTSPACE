@@ -1,6 +1,6 @@
 <section id="lapangan" class="page-section scroll-mt-16 border-t border-line bg-mist/60">
     <div class="page-container">
-        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div data-reveal class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <x-ui.section-heading eyebrow="Venue pilihan" title="Lapangan Pilihan untuk Permainanmu"
                 description="Beberapa venue contoh dengan informasi harga dan fasilitas yang jelas." />
 
@@ -16,7 +16,7 @@
 
         <p class="t-meta mt-8" data-venue-status aria-live="polite"></p>
 
-        <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div data-reveal-stagger class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             @foreach ($venues as $venue)
                 <x-home.venue-card :venue="$venue" :sports="$sports" />
             @endforeach

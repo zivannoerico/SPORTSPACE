@@ -1,6 +1,6 @@
 {{-- Partner CTA: forest surface with photography, visually distinct from the light sections. --}}
 <section id="mitra" class="scroll-mt-16 bg-forest text-paper">
-    <div class="page-container grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
+    <div data-reveal class="page-container grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
         <x-ui.photo src="images/venues/basketball.jpg" sport="basket" alt="Lapangan basket indoor dengan lantai kayu"
             class="order-last !rounded-[0.5rem] lg:order-first" ratio="aspect-[4/3]" />
 

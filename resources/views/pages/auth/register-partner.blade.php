@@ -1,46 +1,61 @@
 @extends('layouts.auth')
 
 @section('title', 'Daftar Mitra Venue')
-@section('aside_eyebrow', 'Kemitraan venue')
-@section('aside_title', 'Bawa venue olahragamu ke lebih banyak pemain.')
-@section('aside_text', 'Lengkapi data penanggung jawab dan profil usaha venue. Setelah pengajuan diverifikasi admin, kamu dapat menambahkan lapangan atau paket gym.')
-@section('aside_image', 'images/venues/mini-soccer.jpg')
+@section('aside_badge', 'Onboarding Mitra')
+@section('aside_eyebrow', 'Kemitraan SportSpace')
+@section('aside_title', 'Bawa fasilitas olahragamu ke lebih banyak pemain.')
+@section('aside_text', 'Daftarkan venue futsal, mini soccer, badminton, basket, atau gym. Kelola jadwal, tarif, dan informasi fasilitas dari satu tempat.')
+@section('aside_image', 'images/venues/basketball.jpg')
+@section('aside_alt', 'Lapangan basket indoor mitra SportSpace')
+
+@section('aside_highlights')
+    <li class="flex items-center gap-2.5"><x-ui.icon name="check" size="size-4" class="text-sport" /> Mendukung tarif per jam maupun paket akses gym</li>
+    <li class="flex items-center gap-2.5"><x-ui.icon name="check" size="size-4" class="text-sport" /> Verifikasi administratif menjaga kualitas platform</li>
+@endsection
 
 @section('content')
-    <p class="t-eyebrow">Pendaftaran mitra</p>
-    <h1 class="t-title mt-2">Ajukan akun Mitra Venue</h1>
-    <p class="t-meta mt-2">Untuk pemilik atau pengelola lapangan futsal, mini soccer, badminton, basket, maupun gym.</p>
+    <p class="t-eyebrow">Pendaftaran mitra venue</p>
+    <h1 class="t-title mt-2">Mulai Kembangkan Bisnis Venue Olahragamu.</h1>
+    <p class="t-meta mt-2">Gabung dengan SportSpace dan perkenalkan fasilitas olahraga kepada lebih banyak pelanggan.</p>
 
-    <form data-demo-form novalidate class="mt-7 space-y-6">
+    <div class="mt-5">
+        <x-ui.alert tone="info" title="Memerlukan persetujuan admin">
+            Setiap pengajuan mitra akan ditinjau tim SportSpace terlebih dahulu sebelum akun dan venue dapat ditayangkan di katalog publik.
+        </x-ui.alert>
+    </div>
+
+    <form data-demo-form novalidate class="mt-6 space-y-5">
         <div data-demo-error hidden>
             <x-ui.alert tone="danger" title="Data pengajuan belum lengkap">
-                Pastikan data penanggung jawab, informasi usaha venue, dan kata sandi telah diisi.
-            </x-ui.alert>
-        </div>
-        <div data-demo-feedback hidden>
-            <x-ui.alert tone="success" title="Pengajuan mitra terkirim (contoh UI)">
-                Pada tahap produksi, pengajuan akan masuk ke antrean Persetujuan Mitra oleh Super Admin. Lihat <a href="{{ url('/partner') }}" class="font-semibold underline">Dashboard Mitra</a>.
+                Lengkapi informasi penanggung jawab, profil usaha venue, dan kata sandi akun.
             </x-ui.alert>
         </div>
 
-        {{-- Section 1: Personal / PIC Info --}}
-        <fieldset class="space-y-4">
-            <legend class="text-xs font-semibold tracking-wider text-forest uppercase">1. Informasi Penanggung Jawab</legend>
-            <x-ui.field name="pic_name" label="Nama Lengkap Penanggung Jawab" placeholder="Contoh: Hendra Wijaya" required />
+        <div data-demo-feedback hidden>
+            <x-ui.alert tone="success" title="Pengajuan mitra siap dikirim (pratinjau UI)">
+                Pada tahap produksi, data akan masuk ke antrean Persetujuan Mitra. Lihat <a href="{{ url('/partner') }}" class="font-semibold underline">Dashboard Mitra</a>.
+            </x-ui.alert>
+        </div>
+
+        {{-- Group 1: PIC --}}
+        <fieldset class="space-y-4 rounded-panel border border-line bg-white p-5">
+            <legend class="px-1 text-xs font-semibold tracking-wider text-forest uppercase">1. Penanggung Jawab</legend>
+            <x-ui.field name="pic_name" label="Nama Lengkap" placeholder="Contoh: Hendra Wijaya" autocomplete="name" required />
             <div class="grid gap-4 sm:grid-cols-2">
-                <x-ui.field name="pic_email" label="Email Usaha" type="email" placeholder="owner@venue.id" required />
+                <x-ui.field name="pic_email" label="Email Usaha" type="email" placeholder="owner@venue.id" autocomplete="email" required />
                 <x-ui.field name="pic_phone" label="Nomor WhatsApp" type="tel" placeholder="0812-8899-0011" required />
             </div>
         </fieldset>
 
-        {{-- Section 2: Business Info --}}
-        <fieldset class="space-y-4 border-t border-line pt-5">
-            <legend class="text-xs font-semibold tracking-wider text-forest uppercase">2. Informasi Usaha / Venue</legend>
+        {{-- Group 2: Business / Venue --}}
+        <fieldset class="space-y-4 rounded-panel border border-line bg-white p-5">
+            <legend class="px-1 text-xs font-semibold tracking-wider text-forest uppercase">2. Profil Usaha &amp; Venue</legend>
             <x-ui.field name="business_name" label="Nama Venue atau Usaha" placeholder="Contoh: Arena Garuda Sport Center" required />
             <div class="grid gap-4 sm:grid-cols-2">
                 <div>
                     <label for="partner_city" class="mb-1.5 block text-sm font-medium text-ink">Kota / Kabupaten</label>
-                    <select id="partner_city" name="city" required class="h-11 w-full rounded-control border border-line bg-white px-3 text-sm text-ink focus:border-forest">
+                    <select id="partner_city" name="city" required
+                            class="h-11 w-full rounded-control border border-line bg-white px-3 text-sm text-ink transition-[border-color,box-shadow] duration-150 hover:border-forest/45 focus:border-forest focus:ring-3 focus:ring-forest/15 focus:outline-none">
                         <option value="">Pilih kota</option>
                         <option>Jakarta</option>
                         <option>Bandung</option>
@@ -53,10 +68,10 @@
             </div>
 
             <div>
-                <span class="mb-2 block text-sm font-medium text-ink">Kategori Olahraga yang Tersedia</span>
+                <span class="mb-2 block text-sm font-medium text-ink">Kategori Olahraga</span>
                 <div class="flex flex-wrap gap-2">
                     @foreach (['Futsal', 'Mini Soccer', 'Badminton', 'Basket', 'Gym'] as $cat)
-                        <label class="inline-flex cursor-pointer items-center gap-2 rounded-control border border-line bg-white px-3 py-2 text-xs font-medium text-ink hover:border-forest">
+                        <label class="inline-flex cursor-pointer items-center gap-2 rounded-control border border-line bg-paper px-3 py-2 text-xs font-medium text-ink transition-colors duration-150 hover:border-forest">
                             <input type="checkbox" class="size-3.5 accent-deep"> {{ $cat }}
                         </label>
                     @endforeach
@@ -66,35 +81,35 @@
             <div>
                 <label for="business_address" class="mb-1.5 block text-sm font-medium text-ink">Alamat Singkat Venue</label>
                 <textarea id="business_address" rows="2" required placeholder="Jalan, kecamatan, dan patokan lokasi..."
-                          class="w-full rounded-control border border-line bg-white p-3 text-sm text-ink placeholder:text-muted/70 focus:border-forest"></textarea>
+                          class="w-full rounded-control border border-line bg-white p-3 text-sm text-ink placeholder:text-muted/65 transition-[border-color,box-shadow] duration-150 hover:border-forest/45 focus:border-forest focus:ring-3 focus:ring-forest/15 focus:outline-none"></textarea>
             </div>
         </fieldset>
 
-        {{-- Section 3: Password --}}
-        <fieldset class="space-y-4 border-t border-line pt-5">
-            <legend class="text-xs font-semibold tracking-wider text-forest uppercase">3. Keamanan Akun</legend>
-            <div>
-                <label for="partner_password" class="mb-1.5 block text-sm font-medium text-ink">Kata Sandi</label>
-                <div class="relative">
-                    <input id="partner_password" name="password" type="password" placeholder="Minimal 8 karakter" required
-                           class="h-11 w-full rounded-control border border-line bg-white pr-11 pl-3.5 text-base text-ink placeholder:text-muted/70 focus:border-forest">
-                    <button type="button" data-password-toggle="partner_password" aria-label="Lihat kata sandi"
-                            class="absolute top-1/2 right-2 grid size-8 -translate-y-1/2 place-items-center rounded-control text-muted hover:text-deep">
-                        <span data-eye-show><x-ui.icon name="eye" size="size-4" /></span>
-                        <span data-eye-hide class="hidden"><x-ui.icon name="eye-off" size="size-4" /></span>
-                    </button>
-                </div>
-            </div>
-            <label class="flex items-start gap-2.5 text-sm text-muted">
-                <input type="checkbox" required class="mt-1 size-4 rounded border-line accent-deep">
-                <span>Saya menyatakan data venue di atas benar dan siap melalui proses verifikasi mitra SportSpace.</span>
+        {{-- Group 3: Account Security --}}
+        <fieldset class="space-y-4 rounded-panel border border-line bg-white p-5">
+            <legend class="px-1 text-xs font-semibold tracking-wider text-forest uppercase">3. Keamanan Akun</legend>
+            <x-ui.password-field
+                id="partner_password"
+                name="password"
+                label="Kata Sandi"
+                placeholder="Minimal 8 karakter"
+                autocomplete="new-password"
+                :requirements="true"
+                required
+            />
+            <label class="flex cursor-pointer items-start gap-2.5 text-sm text-muted">
+                <input type="checkbox" required class="mt-0.5 size-4 rounded border-line accent-deep">
+                <span>Saya menyatakan data venue di atas benar dan bersedia melalui verifikasi administratif SportSpace.</span>
             </label>
         </fieldset>
 
-        <x-ui.button type="submit" variant="primary" size="lg" class="w-full">Kirim Pengajuan Mitra</x-ui.button>
+        <x-ui.button type="submit" variant="primary" size="lg" class="w-full">
+            Kirim Pengajuan Mitra <x-ui.icon name="arrow-right" size="size-4" />
+        </x-ui.button>
     </form>
 
-    <p class="mt-6 border-t border-line pt-5 text-sm text-muted">
-        Sudah terdaftar sebagai mitra? <a href="{{ url('/login') }}" class="font-semibold text-forest hover:text-deep">Masuk ke Dashboard</a>
-    </p>
+    <div class="mt-6 space-y-2 border-t border-line pt-5 text-sm text-muted">
+        <p>Sudah terdaftar sebagai mitra? <a href="{{ url('/login/mitra') }}" class="font-semibold text-forest transition-colors hover:text-deep">Masuk sebagai Mitra</a></p>
+        <p>Mendaftar sebagai pelanggan? <a href="{{ url('/register') }}" class="font-semibold text-forest transition-colors hover:text-deep">Daftar akun pelanggan &rarr;</a></p>
+    </div>
 @endsection

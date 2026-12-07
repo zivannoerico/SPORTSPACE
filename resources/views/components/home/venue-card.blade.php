@@ -6,10 +6,10 @@
     $detailUrl = isset($venue['slug']) ? url('/venues/' . $venue['slug']) : url('/venues');
 @endphp
 
-<article data-venue-item data-sport="{{ $venue['sport'] }}" data-city="{{ $venue['city'] }}"
-         class="group flex flex-col overflow-hidden rounded-panel border border-line bg-white transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-forest/40 hover:shadow-[0_12px_28px_-16px_rgba(20,37,31,0.4)]">
+<article data-venue-item data-reveal data-sport="{{ $venue['sport'] }}" data-city="{{ $venue['city'] }}"
+         class="group flex flex-col overflow-hidden rounded-panel border border-line bg-white transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-1 hover:border-forest/45 hover:shadow-[0_16px_32px_-18px_rgba(20,37,31,0.42)]">
     <a href="{{ $detailUrl }}" class="relative block overflow-hidden">
-        <x-ui.photo :src="$venue['image']" :sport="$venue['sport']" :alt="$venue['alt']" class="!rounded-none transition-transform duration-500 group-hover:scale-[1.03]" ratio="aspect-[16/10]" />
+        <x-ui.photo :src="$venue['image']" :sport="$venue['sport']" :alt="$venue['alt']" class="!rounded-none transition-transform duration-400 ease-out group-hover:scale-[1.04]" ratio="aspect-[16/10]" />
         <x-ui.badge tone="accent" class="absolute top-3 left-3">
             <x-ui.icon :name="$sport['icon']" size="size-3.5" /> {{ $sport['name'] }}
         </x-ui.badge>
@@ -34,8 +34,8 @@
                 <p class="t-meta text-xs">Mulai dari</p>
                 <p class="font-display text-lg font-semibold text-deep">Rp{{ number_format($venue['price'], 0, ',', '.') }}<span class="text-sm font-normal text-muted"> / {{ $unit }}</span></p>
             </div>
-            <a href="{{ $detailUrl }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest transition-colors hover:text-deep">
-                Lihat detail <x-ui.icon name="arrow-right" size="size-4" class="transition-transform group-hover:translate-x-0.5" />
+            <a href="{{ $detailUrl }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest transition-colors duration-200 hover:text-deep">
+                Lihat detail <x-ui.icon name="arrow-right" size="size-4" class="transition-transform duration-200 group-hover:translate-x-1" />
             </a>
         </div>
     </div>

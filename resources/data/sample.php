@@ -363,9 +363,43 @@ $customerBookings = [
     ],
 ];
 
+$venueReviews = [
+    'futsal' => [
+        ['name' => 'Dimas Pratama', 'initials' => 'DP', 'rating' => 5, 'date' => '2 Des 2026', 'category' => 'Futsal', 'text' => 'Lantai vinyl terasa empuk dan tidak licin saat tempo permainan cepat. Pencahayaan malam hari terang merata dan ruang gantinya terawat.'],
+        ['name' => 'Fajar Nugroho', 'initials' => 'FN', 'rating' => 5, 'date' => '26 Nov 2026', 'category' => 'Futsal', 'text' => 'Sirkulasi udara di dalam hall cukup sejuk meski dipakai main dua jam berturut-turut. Area parkir mobil dan motor juga mudah diakses.'],
+        ['name' => 'Reza Mahendra', 'initials' => 'RM', 'rating' => 4, 'date' => '19 Nov 2026', 'category' => 'Futsal', 'text' => 'Jadwal mulai tepat waktu dan petugas lapangan sigap menyiapkan bola cadangan. Cocok untuk sparring rutin komunitas kantor.'],
+        ['name' => 'Alvin Kurniawan', 'initials' => 'AK', 'rating' => 5, 'date' => '11 Nov 2026', 'category' => 'Futsal', 'text' => 'Garis lapangan jelas, jaring gawang rapi, dan tersedia kantin untuk istirahat setelah pertandingan selesai.'],
+    ],
+    'mini-soccer' => [
+        ['name' => 'Bagas Saputra', 'initials' => 'BS', 'rating' => 5, 'date' => '4 Des 2026', 'category' => 'Mini Soccer', 'text' => 'Rumput sintetisnya tebal dan rata, nyaman untuk permainan 7v7. Lampu sorot malam sangat terang tanpa membuat silau.'],
+        ['name' => 'Rendi Oktavian', 'initials' => 'RO', 'rating' => 5, 'date' => '27 Nov 2026', 'category' => 'Mini Soccer', 'text' => 'Drainase lapangan bagus, sempat gerimis sore tapi lapangan tetap nyaman dipakai main malam harinya. Tribun tunggu juga lega.'],
+        ['name' => 'Hafiz Ramadhan', 'initials' => 'HR', 'rating' => 4, 'date' => '18 Nov 2026', 'category' => 'Mini Soccer', 'text' => 'Fasilitas ruang ganti dan shower air hangat sangat membantu setelah main. Akses masuk dan parkir untuk rombongan tim sangat memadai.'],
+        ['name' => 'Yoga Permana', 'initials' => 'YP', 'rating' => 5, 'date' => '9 Nov 2026', 'category' => 'Mini Soccer', 'text' => 'Ukuran pitch pas untuk komunitas kantor. Papan skor dan area bench membuat suasana pertandingan terasa lebih serius.'],
+    ],
+    'badminton' => [
+        ['name' => 'Nadia Larasati', 'initials' => 'NL', 'rating' => 5, 'date' => '3 Des 2026', 'category' => 'Badminton', 'text' => 'Lampu samping tidak menyilaukan saat melakukan lob atau smash. Karpet lapangan kesat dan jarak antar lapangan terasa lega.'],
+        ['name' => 'Kevin Santoso', 'initials' => 'KS', 'rating' => 5, 'date' => '25 Nov 2026', 'category' => 'Badminton', 'text' => 'Langit-langit hall tinggi dan aliran angin terkendali, jadi arah shuttlecock tetap stabil. Sangat nyaman untuk main ganda.'],
+        ['name' => 'Putri Wulandari', 'initials' => 'PW', 'rating' => 4, 'date' => '17 Nov 2026', 'category' => 'Badminton', 'text' => 'Tempat bersih, musala dan toilet terawat, serta bisa beli shuttlecock langsung di resepsionis kalau kehabisan.'],
+        ['name' => 'Ardiansyah Putra', 'initials' => 'AP', 'rating' => 5, 'date' => '8 Nov 2026', 'category' => 'Badminton', 'text' => 'Suasana hall rapi dan tidak terlalu bising. Sudah beberapa kali main rutin mingguan bersama teman sekantor di sini.'],
+    ],
+    'basket' => [
+        ['name' => 'Rama Wijaya', 'initials' => 'RW', 'rating' => 5, 'date' => '1 Des 2026', 'category' => 'Basket', 'text' => 'Lantai kayu maple punya pantulan bola yang konsisten dan grip sepatu sangat baik. Papan pantul kaca dan ring terasa kokoh.'],
+        ['name' => 'Daniel Setiawan', 'initials' => 'DS', 'rating' => 5, 'date' => '23 Nov 2026', 'category' => 'Basket', 'text' => 'Arena indoor luas dengan shot clock dan scoreboard yang berfungsi baik. Nyaman untuk latihan full court 5v5.'],
+        ['name' => 'Gita Prameswari', 'initials' => 'GP', 'rating' => 4, 'date' => '15 Nov 2026', 'category' => 'Basket', 'text' => 'Area pemanasan dan ruang ganti ber-AC sangat nyaman. Tribun penonton juga bersih untuk rekan tim yang menunggu giliran.'],
+        ['name' => 'Tegar Prakoso', 'initials' => 'TP', 'rating' => 5, 'date' => '6 Nov 2026', 'category' => 'Basket', 'text' => 'Pencahayaan LED merata di seluruh lapangan dan kondisi lantai selalu dibersihkan sebelum sesi berikutnya dimulai.'],
+    ],
+    'gym' => [
+        ['name' => 'Clara Gunawan', 'initials' => 'CG', 'rating' => 5, 'date' => '5 Des 2026', 'category' => 'Gym', 'text' => 'Alat beban dan squat rack lengkap serta tertata rapi. Enaknya bisa coba akses harian dulu sebelum ambil membership bulanan.'],
+        ['name' => 'Bima Hendrawan', 'initials' => 'BH', 'rating' => 5, 'date' => '28 Nov 2026', 'category' => 'Gym', 'text' => 'Suasana studio tenang, pencahayaan hangat, dan area fungsional cukup luas. Loker digital dan ruang shower sangat bersih.'],
+        ['name' => 'Salsa Azzahra', 'initials' => 'SA', 'rating' => 5, 'date' => '20 Nov 2026', 'category' => 'Gym', 'text' => 'Sesi personal training sangat terarah untuk pemula. Coach membantu memperbaiki teknik angkatan dan menyusun jadwal latihan.'],
+        ['name' => 'Rizky Darmawan', 'initials' => 'RD', 'rating' => 4, 'date' => '12 Nov 2026', 'category' => 'Gym', 'text' => 'Zona kardio dan free weights dipisahkan dengan baik sehingga tidak terasa sesak saat jam pulang kantor.'],
+    ],
+];
+
 return [
     'sports' => $sports,
     'venues' => $venues,
     'cities' => collect($venues)->pluck('city')->unique()->sort()->values()->all(),
     'customerBookings' => $customerBookings,
+    'venueReviews' => $venueReviews,
 ];

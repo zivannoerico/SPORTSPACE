@@ -21,10 +21,12 @@ Route::get('/venues/{slug}', function (string $slug) use ($sample) {
     $data = $sample();
     $venue = collect($data['venues'])->firstWhere('slug', $slug) ?? $data['venues'][0];
     $related = collect($data['venues'])->where('slug', '!=', $venue['slug'])->take(3)->values()->all();
+    $reviews = $data['venueReviews'][$venue['sport']] ?? $data['venueReviews']['futsal'];
     return view('pages.venues.show', [
         'venue' => $venue,
         'sports' => $data['sports'],
         'related' => $related,
+        'reviews' => $reviews,
     ]);
 })->name('venues.show');
 
@@ -33,6 +35,7 @@ Route::view('/mitra', 'pages.partner-landing')->name('partner-landing');
 
 // Auth pages (frontend UI only)
 Route::view('/login', 'pages.auth.login')->name('login');
+Route::view('/login/mitra', 'pages.auth.login-partner')->name('login.partner');
 Route::view('/register', 'pages.auth.register')->name('register');
 Route::view('/register/mitra', 'pages.auth.register-partner')->name('register.partner');
 

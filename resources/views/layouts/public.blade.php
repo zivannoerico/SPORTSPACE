@@ -19,7 +19,7 @@
 
     <x-layout.navbar />
 
-    <main id="konten" class="flex-1">
+    <main id="konten" data-page-enter class="flex-1">
         @yield('content')
     </main>
 
