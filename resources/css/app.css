@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+|--------------------------------------------------------------------------
+| SportSpace design tokens
+|--------------------------------------------------------------------------
+| Brand:   deep (#14251F) and forest (#243C32) carry the identity.
+| Accent:  sport (#C7F36B) is used sparingly: CTAs, highlights, small marks.
+| Neutral: paper (#F6F7F2) page background, ink (#252A27) text.
+*/
+@theme {
+    --color-deep: #14251f;
+    --color-forest: #243c32;
+    --color-forest-soft: #3a5548;
+    --color-sport: #c7f36b;
+    --color-sport-strong: #b4e54f;
+    --color-paper: #f6f7f2;
+    --color-ink: #252a27;
+
+    /* Neutral support tones */
+    --color-mist: #eceee5;
+    --color-line: #dcdfd3;
+    --color-muted: #5b665f;
+
+    /* Feedback (reserved for later phases) */
+    --color-danger: #b3372c;
+
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --radius-control: 0.625rem;
+    --radius-panel: 0.75rem;
+
+    --container-page: 76rem;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-paper font-sans text-base text-ink antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-display text-deep;
+        text-wrap: balance;
+        letter-spacing: -0.02em;
+    }
+
+    ::selection {
+        @apply bg-sport text-deep;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-forest;
+    }
+}
+
+/*
+| Typography scale. Use these instead of ad-hoc text sizes so hierarchy
+| stays consistent across pages.
+*/
+@layer components {
+    .t-display {
+        @apply font-display text-4xl leading-[1.05] font-semibold sm:text-5xl lg:text-6xl;
+    }
+
+    .t-title {
+        @apply font-display text-2xl leading-tight font-semibold sm:text-3xl lg:text-4xl;
+    }
+
+    .t-heading {
+        @apply font-display text-lg leading-snug font-semibold sm:text-xl;
+    }
+
+    .t-lead {
+        @apply text-base leading-relaxed text-muted sm:text-lg;
+    }
+
+    .t-body {
+        @apply text-base leading-relaxed;
+    }
+
+    .t-meta {
+        @apply text-sm leading-normal text-muted;
+    }
+
+    .t-eyebrow {
+        @apply text-xs font-semibold tracking-[0.14em] text-forest uppercase;
+    }
+
+    .page-container {
+        @apply mx-auto w-full max-w-page px-5 sm:px-8;
+    }
+
+    .page-section {
+        @apply py-16 sm:py-24;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
