@@ -41,7 +41,7 @@
                 <tbody class="divide-y divide-line">
                     @foreach ([
                         ['SS-20261209-0412', 'Raka Pratama', '0812-3456-7890', 'Arena Garuda · Lapangan A', '9 Des · 19.00-21.00', 305000, 'confirmed', 'Terverifikasi', 'success'],
-                        ['SS-20261211-0518', 'Bima Saputra', '0813-9988-1122', 'Senayan Park · Pitch 1', '11 Des · 20.00-21.00', 455000, 'waiting_verification', 'Menunggu Verifikasi', 'warning'],
+                        ['SS-20261211-0518', 'Bima Saputra', '0813-9988-1122', 'Blambangan Park · Pitch 1', '11 Des · 20.00-21.00', 355000, 'waiting_verification', 'Menunggu Verifikasi', 'warning'],
                         ['SS-20261212-0603', 'Dina Kartika', '0856-7712-3344', 'Verve Gym · Daily Pass', '12 Des · Akses Harian', 87500, 'waiting_payment', 'Belum Bayar', 'info'],
                         ['SS-20261213-0620', 'Agung Nugroho', '0811-2233-4455', 'Arena Garuda · Lapangan B', '13 Des · 17.00-18.00', 170000, 'confirmed', 'Terverifikasi', 'success'],
                     ] as [$code, $cust, $phone, $fac, $sched, $tot, $st, $stLabel, $tone])
@@ -72,7 +72,7 @@
         <dl class="grid gap-3 text-sm sm:grid-cols-2">
             <div><dt class="t-meta text-xs">Kode Booking</dt><dd class="font-mono font-semibold text-deep">SS-20261211-0518</dd></div>
             <div><dt class="t-meta text-xs">Pelanggan</dt><dd class="font-semibold text-deep">Bima Saputra (0813-9988-1122)</dd></div>
-            <div><dt class="t-meta text-xs">Fasilitas</dt><dd class="text-ink">Senayan Mini Soccer Park · Pitch 1</dd></div>
+            <div><dt class="t-meta text-xs">Fasilitas</dt><dd class="text-ink">Blambangan Mini Soccer Park · Pitch 1</dd></div>
             <div><dt class="t-meta text-xs">Jadwal</dt><dd class="text-ink">Jumat, 11 Des 2026 · 20.00-21.00</dd></div>
             <div><dt class="t-meta text-xs">Total</dt><dd class="font-display font-semibold text-deep">Rp455.000</dd></div>
             <div><dt class="t-meta text-xs">Status Pembayaran</dt><dd><x-ui.badge tone="warning">Menunggu Verifikasi Admin</x-ui.badge></dd></div>

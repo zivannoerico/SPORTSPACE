@@ -33,7 +33,7 @@
                 <p class="t-eyebrow !text-sport">@yield('aside_eyebrow', 'SportSpace')</p>
                 <h2 class="t-title mt-3 !text-paper">@yield('aside_title', 'Satu akun untuk semua jadwal olahragamu.')</h2>
                 <p class="mt-4 text-sm leading-relaxed text-paper/80 sm:text-base">
-                    @yield('aside_text', 'Temukan lapangan futsal, mini soccer, badminton, basket, hingga akses gym di berbagai kota.')
+                    @yield('aside_text', 'Temukan lapangan futsal, mini soccer, badminton, basket, hingga akses gym di wilayah Kabupaten Banyuwangi.')
                 </p>
 
                 @hasSection('aside_highlights')

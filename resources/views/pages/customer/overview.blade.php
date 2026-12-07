@@ -83,7 +83,7 @@
                     <p class="t-meta text-xs mt-0.5">Daily Pass · Hari ini, 09.15 WIB</p>
                 </li>
                 <li>
-                    <p class="font-medium text-deep">Bukti transfer diunggah — Senayan Mini Soccer Park</p>
+                    <p class="font-medium text-deep">Bukti transfer diunggah — Blambangan Mini Soccer Park</p>
                     <p class="t-meta text-xs mt-0.5">Menunggu verifikasi admin · Kemarin, 20.40 WIB</p>
                 </li>
                 <li>

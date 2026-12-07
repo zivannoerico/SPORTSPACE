@@ -10,7 +10,7 @@
 
 @section('aside_highlights')
     <li class="flex items-center gap-2.5"><x-ui.icon name="check" size="size-4" class="text-sport" /> Riwayat &amp; status booking terpantau jelas</li>
-    <li class="flex items-center gap-2.5"><x-ui.icon name="check" size="size-4" class="text-sport" /> 5 kategori olahraga dari berbagai kota</li>
+    <li class="flex items-center gap-2.5"><x-ui.icon name="check" size="size-4" class="text-sport" /> 5 kategori olahraga di wilayah Kabupaten Banyuwangi</li>
 @endsection
 
 @section('content')

@@ -54,14 +54,14 @@
             <ol class="mt-5 space-y-4 border-l-2 border-line pl-4 text-sm">
                 <li>
                     <p class="font-medium text-deep">Bukti pembayaran baru diunggah — SS-20261211-0518</p>
-                    <p class="t-meta text-xs mt-0.5">Senayan Mini Soccer Park · 10 menit lalu · <a href="{{ url('/admin/payments') }}" class="font-semibold text-forest underline">Tinjau</a></p>
+                    <p class="t-meta text-xs mt-0.5">Blambangan Mini Soccer Park · 10 menit lalu · <a href="{{ url('/admin/payments') }}" class="font-semibold text-forest underline">Tinjau</a></p>
                 </li>
                 <li>
                     <p class="font-medium text-deep">Pengajuan venue baru — Verve Performance Gym</p>
-                    <p class="t-meta text-xs mt-0.5">Kategori Gym · 1 jam lalu · <a href="{{ url('/admin/venues') }}" class="font-semibold text-forest underline">Tinjau</a></p>
+                    <p class="t-meta text-xs mt-0.5">Kategori Gym · Kalipuro · 1 jam lalu · <a href="{{ url('/admin/venues') }}" class="font-semibold text-forest underline">Tinjau</a></p>
                 </li>
                 <li>
-                    <p class="font-medium text-deep">Pendaftaran mitra baru — Griya Sport Surabaya</p>
+                    <p class="font-medium text-deep">Pendaftaran mitra baru — Griya Sport Genteng</p>
                     <p class="t-meta text-xs mt-0.5">Menunggu verifikasi · 3 jam lalu · <a href="{{ url('/admin/partners') }}" class="font-semibold text-forest underline">Tinjau</a></p>
                 </li>
                 <li>

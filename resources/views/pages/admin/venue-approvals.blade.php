@@ -9,8 +9,8 @@
 
     <div class="grid gap-6 lg:grid-cols-2">
         @foreach ([
-            ['Verve Performance Gym — Kemang', 'Hendra Wijaya (Arena Garuda Group)', 'Gym', 'Cilandak, Jakarta Selatan', 'images/venues/gym.jpg', ['Free weights & squat rack', 'Cardio zone', 'Loker & shower', 'Sauna kering'], 'Akses Harian Rp85.000 · Membership Rp480.000/bln'],
-            ['Puncak Mini Soccer Arena', 'Arif Rahman', 'Mini Soccer', 'Lembang, Bandung Barat', 'images/venues/mini-soccer.jpg', ['Rumput FIFA Grade', 'Lampu sorot malam', 'Parkir 40 mobil', 'Ruang ganti tim'], 'Rp420.000 / jam (2 pitch)'],
+            ['Verve Performance Gym — Kalipuro', 'Hendra Wijaya (Arena Garuda Group)', 'Gym', 'Kecamatan Kalipuro, Kabupaten Banyuwangi', 'images/venues/gym.jpg', ['Free weights & squat rack', 'Cardio zone', 'Loker & shower', 'Sauna kering'], 'Akses Harian Rp60.000 · Membership Rp350.000/bln'],
+            ['Puncak Mini Soccer Arena', 'Arif Rahman', 'Mini Soccer', 'Kecamatan Glenmore, Kabupaten Banyuwangi', 'images/venues/mini-soccer.jpg', ['Rumput sintetis', 'Lampu sorot malam', 'Parkir 40 mobil', 'Ruang ganti tim'], 'Rp320.000 / jam (2 pitch)'],
         ] as [$name, $owner, $cat, $loc, $img, $facs, $priceInfo])
             <article class="flex flex-col overflow-hidden rounded-panel border border-line bg-white">
                 <div class="relative aspect-[16/9] bg-forest">

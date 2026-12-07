@@ -59,7 +59,7 @@
             <ul class="mt-5 divide-y divide-line text-sm">
                 @foreach ([
                     ['Lapangan A (Vinyl Pro)', 'Arena Garuda Futsal', '54 booking', 'Rp16,2 jt'],
-                    ['Pitch 1 — Utama (7v7)', 'Senayan Mini Soccer Park', '38 booking', 'Rp17,1 jt'],
+                    ['Pitch 1 — Utama (7v7)', 'Blambangan Mini Soccer Park', '38 booking', 'Rp13,3 jt'],
                     ['Monthly All-Access', 'Verve Performance Gym', '22 paket', 'Rp10,5 jt'],
                     ['Lapangan B (Vinyl)', 'Arena Garuda Futsal', '28 booking', 'Rp8,4 jt'],
                 ] as [$name, $venue, $cnt, $rev])

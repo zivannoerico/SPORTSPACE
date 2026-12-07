@@ -15,9 +15,9 @@
 
     @php
         $partnerVenues = [
-            ['name' => 'Arena Garuda Futsal', 'city' => 'Jakarta Selatan', 'sports' => 'Futsal', 'units' => '2 lapangan', 'status' => 'Disetujui', 'tone' => 'success', 'image' => 'images/venues/venue-a.jpg', 'hours' => '07.00 - 23.00 WIB'],
-            ['name' => 'Senayan Mini Soccer Park', 'city' => 'Jakarta Pusat', 'sports' => 'Mini Soccer', 'units' => '2 pitch', 'status' => 'Disetujui', 'tone' => 'success', 'image' => 'images/venues/mini-soccer.jpg', 'hours' => '06.00 - 24.00 WIB'],
-            ['name' => 'Verve Performance Gym — Kemang', 'city' => 'Jakarta Selatan', 'sports' => 'Gym', 'units' => '3 paket akses', 'status' => 'Menunggu Review', 'tone' => 'warning', 'image' => 'images/venues/gym.jpg', 'hours' => '06.00 - 22.00 WIB'],
+            ['name' => 'Arena Garuda Futsal', 'city' => 'Banyuwangi Kota', 'sports' => 'Futsal', 'units' => '2 lapangan', 'status' => 'Disetujui', 'tone' => 'success', 'image' => 'images/venues/venue-a.jpg', 'hours' => '07.00 - 23.00 WIB'],
+            ['name' => 'Blambangan Mini Soccer Park', 'city' => 'Rogojampi', 'sports' => 'Mini Soccer', 'units' => '2 pitch', 'status' => 'Disetujui', 'tone' => 'success', 'image' => 'images/venues/mini-soccer.jpg', 'hours' => '06.00 - 23.00 WIB'],
+            ['name' => 'Verve Performance Gym — Kalipuro', 'city' => 'Kalipuro', 'sports' => 'Gym', 'units' => '3 paket akses', 'status' => 'Menunggu Review', 'tone' => 'warning', 'image' => 'images/venues/gym.jpg', 'hours' => '06.00 - 22.00 WIB'],
         ];
     @endphp
 
@@ -67,7 +67,15 @@
             </div>
 
             <div class="grid gap-4 sm:grid-cols-2">
-                <x-ui.field name="v_city" label="Kota" placeholder="Jakarta Selatan" required />
+                <div>
+                    <label for="v_city" class="mb-1.5 block text-sm font-medium text-ink">Wilayah Banyuwangi</label>
+                    <select id="v_city" required class="h-11 w-full rounded-control border border-line bg-white px-3 text-sm">
+                        <option value="">Pilih kecamatan</option>
+                        @foreach (['Banyuwangi Kota', 'Rogojampi', 'Genteng', 'Srono', 'Muncar', 'Kalipuro', 'Kabat', 'Gambiran', 'Cluring', 'Glenmore', 'Pesanggaran'] as $area)
+                            <option>{{ $area }}</option>
+                        @endforeach
+                    </select>
+                </div>
                 <x-ui.field name="v_hours" label="Jam Operasional" placeholder="07.00 - 23.00 WIB" />
             </div>
 
@@ -99,12 +107,12 @@
             <div data-demo-feedback hidden><x-ui.alert tone="success">Perubahan informasi venue tersimpan (pratinjau UI).</x-ui.alert></div>
             <x-ui.field name="ev_name" label="Nama Venue" value="Arena Garuda Futsal" required />
             <div class="grid gap-4 sm:grid-cols-2">
-                <x-ui.field name="ev_city" label="Kota" value="Jakarta Selatan" required />
+                <x-ui.field name="ev_city" label="Wilayah Banyuwangi" value="Banyuwangi Kota" required />
                 <x-ui.field name="ev_hours" label="Jam Operasional" value="07.00 - 23.00 WIB" />
             </div>
             <div>
                 <label for="ev_address" class="mb-1.5 block text-sm font-medium text-ink">Alamat Lengkap</label>
-                <textarea id="ev_address" rows="2" class="w-full rounded-control border border-line bg-white p-3 text-sm">Jl. Panglima Polim Raya No. 48, Kebayoran Baru, Jakarta Selatan</textarea>
+                <textarea id="ev_address" rows="2" class="w-full rounded-control border border-line bg-white p-3 text-sm">Jl. Ahmad Yani No. 48, Tukangkayu, Kecamatan Banyuwangi, Kabupaten Banyuwangi</textarea>
             </div>
             <div class="flex justify-end gap-2 pt-2">
                 <x-ui.button type="button" variant="outline" size="sm" data-modal-close>Tutup</x-ui.button>

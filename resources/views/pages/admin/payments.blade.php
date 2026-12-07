@@ -9,10 +9,10 @@
 
     <div class="space-y-4">
         @foreach ([
-            ['SS-20261211-0518', 'Bima Saputra', 'Senayan Mini Soccer Park · Pitch 1', 'Rp455.000', 'Mandiri · 11 Des 2026 · 10.12 WIB'],
-            ['SS-20261212-0609', 'Dina Kartika', 'Verve Performance Gym · Monthly All-Access', 'Rp485.000', 'BCA · 11 Des 2026 · 09.45 WIB'],
-            ['SS-20261212-0614', 'Farhan Akbar', 'Arena Garuda Futsal · Lapangan A', 'Rp305.000', 'BCA · 11 Des 2026 · 09.10 WIB'],
-            ['SS-20261213-0625', 'Nadia Putri', 'Smash Point Badminton Hall · Court 3', 'Rp125.000', 'BNI · 11 Des 2026 · 08.30 WIB'],
+            ['SS-20261211-0518', 'Bima Saputra', 'Blambangan Mini Soccer Park · Pitch 1', 'Rp355.000', 'Mandiri · 11 Des 2026 · 10.12 WIB'],
+            ['SS-20261212-0609', 'Dina Kartika', 'Verve Performance Gym · Monthly All-Access', 'Rp355.000', 'BCA · 11 Des 2026 · 09.45 WIB'],
+            ['SS-20261212-0614', 'Farhan Akbar', 'Arena Garuda Futsal · Lapangan A', 'Rp245.000', 'BCA · 11 Des 2026 · 09.10 WIB'],
+            ['SS-20261213-0625', 'Nadia Putri', 'Smash Point Badminton Hall · Court 3', 'Rp105.000', 'BNI · 11 Des 2026 · 08.30 WIB'],
         ] as [$code, $cust, $item, $amount, $meta])
             <article class="flex flex-col justify-between gap-4 rounded-panel border border-line bg-white p-5 lg:flex-row lg:items-center">
                 <div>
@@ -51,9 +51,9 @@
             <dl class="mt-4 space-y-2.5 text-sm">
                 <div class="flex justify-between"><dt class="text-muted">Status</dt><dd class="font-semibold text-forest">BERHASIL</dd></div>
                 <div class="flex justify-between"><dt class="text-muted">Pengirim</dt><dd class="font-medium text-deep">BIMA SAPUTRA</dd></div>
-                <div class="flex justify-between"><dt class="text-muted">Tujuan</dt><dd class="font-medium text-deep">Senayan Sport Park (Mandiri)</dd></div>
+                <div class="flex justify-between"><dt class="text-muted">Tujuan</dt><dd class="font-medium text-deep">Blambangan Sport Park (Mandiri)</dd></div>
                 <div class="flex justify-between"><dt class="text-muted">Berita</dt><dd class="font-mono text-xs text-deep">SS-20261211-0518</dd></div>
-                <div class="flex justify-between border-t border-line pt-2.5"><dt class="text-muted">Nominal</dt><dd class="font-display text-lg font-semibold text-deep">Rp455.000</dd></div>
+                <div class="flex justify-between border-t border-line pt-2.5"><dt class="text-muted">Nominal</dt><dd class="font-display text-lg font-semibold text-deep">Rp355.000</dd></div>
             </dl>
         </div>
         <div class="mt-6 flex justify-end gap-2">

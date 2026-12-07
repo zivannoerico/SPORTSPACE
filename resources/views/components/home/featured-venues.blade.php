@@ -24,7 +24,7 @@
 
         <div data-venue-empty hidden class="mt-4 rounded-panel border border-dashed border-line bg-paper p-10 text-center">
             <p class="t-heading">Belum ada venue contoh yang cocok</p>
-            <p class="t-meta mt-2">Coba ubah kota atau jenis olahraga.</p>
+            <p class="t-meta mt-2">Coba ubah wilayah Banyuwangi atau jenis olahraga.</p>
             <x-ui.button type="button" variant="outline" size="sm" class="mt-5" data-venue-reset>Tampilkan semua</x-ui.button>
         </div>
 

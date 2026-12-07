@@ -40,8 +40,8 @@
                     @foreach ([
                         ['Lapangan A (Vinyl Pro)', 'Arena Garuda Futsal', 'Futsal', 150000, 'Aktif', 'success'],
                         ['Lapangan B (Vinyl Standard)', 'Arena Garuda Futsal', 'Futsal', 165000, 'Aktif', 'success'],
-                        ['Pitch 1 — Utama (7v7)', 'Senayan Mini Soccer Park', 'Mini Soccer', 450000, 'Aktif', 'success'],
-                        ['Pitch 2 — Selatan (7v7)', 'Senayan Mini Soccer Park', 'Mini Soccer', 420000, 'Perawatan', 'warning'],
+                        ['Pitch 1 — Utama (7v7)', 'Blambangan Mini Soccer Park', 'Mini Soccer', 350000, 'Aktif', 'success'],
+                        ['Pitch 2 — Selatan (7v7)', 'Blambangan Mini Soccer Park', 'Mini Soccer', 320000, 'Perawatan', 'warning'],
                     ] as [$name, $venue, $cat, $price, $status, $tone])
                         <tr>
                             <td class="px-5 py-4 font-semibold text-deep">{{ $name }}</td>

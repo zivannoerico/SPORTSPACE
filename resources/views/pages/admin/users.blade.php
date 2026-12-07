@@ -30,19 +30,19 @@
                     <tr>
                         <th class="px-5 py-3.5 font-semibold">Nama &amp; Email</th>
                         <th class="px-5 py-3.5 font-semibold">Role</th>
-                        <th class="px-5 py-3.5 font-semibold">Kota</th>
+                        <th class="px-5 py-3.5 font-semibold">Wilayah</th>
                         <th class="px-5 py-3.5 font-semibold">Status</th>
                         <th class="px-5 py-3.5 font-semibold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-line">
                     @foreach ([
-                        ['Raka Pratama', 'raka.pratama@example.com', 'customer', 'Customer', 'neutral', 'Jakarta', 'Aktif', 'success'],
-                        ['Hendra Wijaya', 'hendra@arenagaruda.id', 'partner', 'Mitra', 'brand', 'Jakarta', 'Aktif', 'success'],
-                        ['Sinta Dewi', 'sinta@smashpoint.id', 'partner', 'Mitra', 'brand', 'Bandung', 'Aktif', 'success'],
-                        ['Dina Kartika', 'dina.kartika@example.com', 'customer', 'Customer', 'neutral', 'Bandung', 'Aktif', 'success'],
-                        ['Budi Hartono', 'budi@griyasport.id', 'partner', 'Mitra', 'brand', 'Surabaya', 'Menunggu Review', 'warning'],
-                        ['Nadia Kusuma', 'admin@sportspace.example', 'admin', 'Super Admin', 'accent', 'Jakarta', 'Aktif', 'success'],
+                        ['Raka Pratama', 'raka.pratama@example.com', 'customer', 'Customer', 'neutral', 'Banyuwangi Kota', 'Aktif', 'success'],
+                        ['Hendra Wijaya', 'hendra@arenagaruda.id', 'partner', 'Mitra', 'brand', 'Banyuwangi Kota', 'Aktif', 'success'],
+                        ['Sinta Dewi', 'sinta@smashpoint.id', 'partner', 'Mitra', 'brand', 'Genteng', 'Aktif', 'success'],
+                        ['Dina Kartika', 'dina.kartika@example.com', 'customer', 'Customer', 'neutral', 'Rogojampi', 'Aktif', 'success'],
+                        ['Budi Hartono', 'budi@griyasport.id', 'partner', 'Mitra', 'brand', 'Muncar', 'Menunggu Review', 'warning'],
+                        ['Nadia Kusuma', 'admin@sportspace.example', 'admin', 'Super Admin', 'accent', 'Banyuwangi Kota', 'Aktif', 'success'],
                     ] as [$name, $email, $roleKey, $roleLabel, $roleTone, $city, $st, $stTone])
                         <tr data-filter-row data-role="{{ $roleKey }}" data-search="{{ $name }} {{ $email }} {{ $city }}">
                             <td class="px-5 py-4">

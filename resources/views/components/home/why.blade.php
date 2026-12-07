@@ -10,7 +10,7 @@
 
         <ol data-reveal-stagger class="divide-y divide-line border-y border-line">
             @foreach ([
-                ['Mudah Menemukan Lapangan', 'Cari venue berdasarkan kota, jenis olahraga, dan tanggal bermain tanpa harus menghubungi satu per satu.'],
+                ['Mudah Menemukan Lapangan', 'Cari venue di wilayah Kabupaten Banyuwangi berdasarkan kecamatan, jenis olahraga, dan tanggal bermain tanpa harus menghubungi satu per satu.'],
                 ['Informasi Venue yang Jelas', 'Lihat foto, lokasi, fasilitas, dan harga per jam sebelum memutuskan.'],
                 ['Pemesanan Lebih Praktis', 'Pilih jadwal yang sesuai dan selesaikan pemesanan dalam beberapa langkah singkat.'],
                 ['Beragam Pilihan Olahraga', 'Futsal, badminton, dan basket tersedia dari berbagai venue dalam satu platform.'],

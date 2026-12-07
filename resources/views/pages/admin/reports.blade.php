@@ -66,10 +66,10 @@
                     </thead>
                     <tbody class="divide-y divide-line">
                         @foreach ([
-                            ['Arena Garuda Group', '142 booking', 'Rp42.600.000'],
-                            ['Senayan Sport Park', '96 booking', 'Rp38.400.000'],
-                            ['Verve Wellness ID', '118 akses/paket', 'Rp27.900.000'],
-                            ['Smash Point Bandung', '164 booking', 'Rp19.800.000'],
+                            ['Arena Garuda Group', '142 booking', 'Rp34.200.000'],
+                            ['Blambangan Sport Park', '96 booking', 'Rp31.800.000'],
+                            ['Verve Wellness Banyuwangi', '118 akses/paket', 'Rp22.400.000'],
+                            ['Smash Point Genteng', '164 booking', 'Rp16.400.000'],
                         ] as [$partner, $bk, $val])
                             <tr>
                                 <td class="py-3.5 font-semibold text-deep">{{ $partner }}</td>

@@ -4,7 +4,7 @@
             <div class="max-w-sm sm:col-span-2 lg:col-span-1">
                 <x-brand.logo tone="light" />
                 <p class="mt-4 text-sm leading-relaxed">
-                    SportSpace menghubungkan pemain dengan venue futsal, mini soccer, badminton, basket, dan gym dalam satu platform pemesanan.
+                    SportSpace menghubungkan pemain dengan venue futsal, mini soccer, badminton, basket, dan gym di wilayah Kabupaten Banyuwangi, Jawa Timur.
                 </p>
             </div>
 
@@ -46,7 +46,7 @@
 
         <div class="mt-12 flex flex-col gap-2 border-t border-paper/15 pt-6 text-xs text-paper/60 sm:flex-row sm:justify-between">
             <p>&copy; {{ now()->year }} SportSpace. Hak cipta dilindungi.</p>
-            <p>Platform pemesanan fasilitas olahraga multi-venue.</p>
+            <p>Platform pemesanan fasilitas olahraga Kabupaten Banyuwangi, Jawa Timur.</p>
         </div>
     </div>
 </footer>

@@ -12,7 +12,7 @@
             </p>
 
             <ul class="mt-7 space-y-3 text-sm sm:text-base">
-                @foreach (['Tampilkan lapangan, fasilitas, dan harga venue', 'Jangkau pemain dari berbagai kota', 'Kelola informasi venue dari satu tempat'] as $point)
+                @foreach (['Tampilkan lapangan, fasilitas, dan harga venue', 'Jangkau pemain dari seluruh wilayah Kabupaten Banyuwangi', 'Kelola informasi venue dari satu tempat'] as $point)
                     <li class="flex items-start gap-3">
                         <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-sport text-deep"><x-ui.icon name="check" size="size-3.5" /></span>
                         {{ $point }}

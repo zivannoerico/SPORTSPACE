@@ -7,10 +7,10 @@
 
             <div>
                 <label for="cari-lokasi" class="mb-1.5 flex items-center gap-1.5 text-xs font-semibold tracking-wide text-muted uppercase">
-                    <x-ui.icon name="pin" size="size-4" /> Lokasi
+                    <x-ui.icon name="pin" size="size-4" /> Wilayah Banyuwangi
                 </label>
                 <select id="cari-lokasi" name="lokasi" class="h-12 w-full rounded-control border border-line bg-paper px-3.5 text-base text-ink focus:border-forest">
-                    <option value="semua">Semua kota</option>
+                    <option value="semua">Semua Wilayah Banyuwangi</option>
                     @foreach ($cities as $city)
                         <option value="{{ $city }}">{{ $city }}</option>
                     @endforeach

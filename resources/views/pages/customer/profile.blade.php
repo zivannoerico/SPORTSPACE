@@ -18,7 +18,7 @@
                 <x-ui.field name="profile_name" label="Nama Lengkap" value="Raka Pratama" required />
                 <x-ui.field name="profile_email" label="Alamat Email" type="email" value="raka.pratama@example.com" required />
                 <x-ui.field name="profile_phone" label="Nomor WhatsApp" type="tel" value="0812-3456-7890" required />
-                <x-ui.field name="profile_city" label="Kota Domisili" value="Jakarta Selatan" />
+                <x-ui.field name="profile_city" label="Wilayah Domisili (Banyuwangi)" value="Kecamatan Banyuwangi, Kabupaten Banyuwangi" />
 
                 <div class="pt-2">
                     <x-ui.button type="submit" variant="primary">Simpan Perubahan</x-ui.button>

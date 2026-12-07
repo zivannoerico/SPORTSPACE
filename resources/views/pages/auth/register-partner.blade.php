@@ -19,8 +19,8 @@
     <p class="t-meta mt-2">Gabung dengan SportSpace dan perkenalkan fasilitas olahraga kepada lebih banyak pelanggan.</p>
 
     <div class="mt-5">
-        <x-ui.alert tone="info" title="Memerlukan persetujuan admin">
-            Setiap pengajuan mitra akan ditinjau tim SportSpace terlebih dahulu sebelum akun dan venue dapat ditayangkan di katalog publik.
+        <x-ui.alert tone="info" title="Khusus Kabupaten Banyuwangi & Memerlukan Persetujuan Admin">
+            Saat ini SportSpace hanya menerima pendaftaran venue yang berlokasi di wilayah Kabupaten Banyuwangi. Setiap pengajuan akan ditinjau tim admin sebelum ditayangkan.
         </x-ui.alert>
     </div>
 
@@ -53,19 +53,18 @@
             <x-ui.field name="business_name" label="Nama Venue atau Usaha" placeholder="Contoh: Arena Garuda Sport Center" required />
             <div class="grid gap-4 sm:grid-cols-2">
                 <div>
-                    <label for="partner_city" class="mb-1.5 block text-sm font-medium text-ink">Kota / Kabupaten</label>
+                    <label for="partner_city" class="mb-1.5 block text-sm font-medium text-ink">Wilayah / Kecamatan (Banyuwangi)</label>
                     <select id="partner_city" name="city" required
                             class="h-11 w-full rounded-control border border-line bg-white px-3 text-sm text-ink transition-[border-color,box-shadow] duration-150 hover:border-forest/45 focus:border-forest focus:ring-3 focus:ring-forest/15 focus:outline-none">
-                        <option value="">Pilih kota</option>
-                        <option>Jakarta</option>
-                        <option>Bandung</option>
-                        <option>Surabaya</option>
-                        <option>Yogyakarta</option>
-                        <option>Tangerang</option>
+                        <option value="">Pilih wilayah Banyuwangi</option>
+                        @foreach (['Banyuwangi Kota', 'Rogojampi', 'Genteng', 'Srono', 'Muncar', 'Kalipuro', 'Kabat', 'Gambiran', 'Cluring', 'Glenmore', 'Pesanggaran'] as $area)
+                            <option>{{ $area }}</option>
+                        @endforeach
                     </select>
                 </div>
                 <x-ui.field name="venue_count" label="Jumlah Lapangan / Area" type="number" min="1" placeholder="Contoh: 4" />
             </div>
+            <p class="text-xs text-muted">Saat ini SportSpace hanya menerima pendaftaran venue yang berlokasi di wilayah Kabupaten Banyuwangi.</p>
 
             <div>
                 <span class="mb-2 block text-sm font-medium text-ink">Kategori Olahraga</span>

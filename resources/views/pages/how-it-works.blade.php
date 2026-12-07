@@ -32,7 +32,7 @@
 
             <ol class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ([
-                    ['01', 'Temukan Venue', 'Cari venue berdasarkan kota, kategori olahraga (Futsal, Mini Soccer, Badminton, Basket, Gym), dan kisaran harga.'],
+                    ['01', 'Temukan Venue', 'Cari venue di Kabupaten Banyuwangi berdasarkan wilayah kecamatan, kategori olahraga (Futsal, Mini Soccer, Badminton, Basket, Gym), dan kisaran harga.'],
                     ['02', 'Pilih Olahraga & Jadwal', 'Bandingkan lapangan dan slot jam bermain. Khusus Gym, pilih akses harian, paket sesi, atau membership.'],
                     ['03', 'Lengkapi Data Pemesanan', 'Periksa ringkasan venue, tanggal, durasi atau paket, lalu lengkapi data pemesan.'],
                     ['04', 'Lakukan Pembayaran Manual', 'Transfer sesuai nominal tagihan ke rekening resmi yang tertera pada detail pemesanan, lalu unggah bukti transfer.'],

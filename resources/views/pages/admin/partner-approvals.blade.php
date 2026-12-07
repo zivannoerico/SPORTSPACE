@@ -9,9 +9,9 @@
 
     <div class="space-y-4">
         @foreach ([
-            ['Griya Sport Surabaya', 'Budi Hartono', 'budi@griyasport.id · 0813-4400-2211', 'Surabaya', 'Badminton, Futsal', 'Menunggu Review', 'warning'],
-            ['Puncak Mini Soccer Club', 'Arif Rahman', 'arif@puncakminisoccer.id · 0812-7700-9988', 'Bandung', 'Mini Soccer', 'Menunggu Review', 'warning'],
-            ['CoreLab Gym & Recovery', 'Melissa Tan', 'melissa@corelab.id · 0811-9080-7060', 'Tangerang', 'Gym', 'Menunggu Review', 'warning'],
+            ['Griya Sport Genteng', 'Budi Hartono', 'budi@griyasport.id · 0813-4400-2211', 'Genteng, Banyuwangi', 'Badminton, Futsal', 'Menunggu Review', 'warning'],
+            ['Puncak Mini Soccer Club', 'Arif Rahman', 'arif@puncakminisoccer.id · 0812-7700-9988', 'Glenmore, Banyuwangi', 'Mini Soccer', 'Menunggu Review', 'warning'],
+            ['CoreLab Gym & Recovery', 'Melissa Tan', 'melissa@corelab.id · 0811-9080-7060', 'Rogojampi, Banyuwangi', 'Gym', 'Menunggu Review', 'warning'],
         ] as [$biz, $pic, $contact, $city, $cats, $st, $tone])
             <article class="flex flex-col justify-between gap-4 rounded-panel border border-line bg-white p-6 lg:flex-row lg:items-center">
                 <div>
@@ -20,7 +20,7 @@
                         <x-ui.badge :tone="$tone">{{ $st }}</x-ui.badge>
                     </div>
                     <p class="mt-1 text-sm text-ink">Penanggung jawab: <strong>{{ $pic }}</strong> ({{ $contact }})</p>
-                    <p class="t-meta mt-1 text-xs">Kota: {{ $city }} · Kategori diajukan: {{ $cats }}</p>
+                    <p class="t-meta mt-1 text-xs">Wilayah: {{ $city }} · Kategori diajukan: {{ $cats }}</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <x-ui.button type="button" variant="primary" size="sm"

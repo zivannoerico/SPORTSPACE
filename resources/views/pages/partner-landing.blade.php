@@ -36,7 +36,7 @@
 
             <div class="mt-12 grid gap-8 md:grid-cols-3">
                 @foreach ([
-                    ['Jangkauan Pemain Lebih Luas', 'Venue tampil terstruktur berdasarkan kota, jenis olahraga, fasilitas, dan harga sehingga mudah ditemukan pemain baru.'],
+                    ['Jangkauan Pemain Lebih Luas', 'Venue di Kabupaten Banyuwangi tampil terstruktur berdasarkan kecamatan, jenis olahraga, fasilitas, dan harga sehingga mudah ditemukan pemain.'],
                     ['Pengelolaan Lapangan & Gym', 'Atur tarif per jam untuk lapangan atau paket akses harian dan membership khusus untuk fasilitas gym.'],
                     ['Kontrol Jadwal & Pemesanan', 'Tandai jam tutup atau blokir tanggal perawatan, pantau status pembayaran, dan lihat ringkasan performa venue.'],
                 ] as [$title, $desc])

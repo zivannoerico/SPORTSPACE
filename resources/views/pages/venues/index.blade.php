@@ -1,15 +1,15 @@
 @extends('layouts.public')
 
-@section('title', 'Jelajahi Lapangan & Gym')
-@section('description', 'Temukan dan bandingkan venue futsal, mini soccer, badminton, basket, dan gym di berbagai kota melalui SportSpace.')
+@section('title', 'Jelajahi Lapangan & Gym Banyuwangi')
+@section('description', 'Temukan dan bandingkan venue futsal, mini soccer, badminton, basket, dan gym di seluruh wilayah Kabupaten Banyuwangi melalui SportSpace.')
 
 @section('content')
     <section class="border-b border-line bg-deep text-paper">
         <div class="page-container py-12 sm:py-16">
-            <p class="t-eyebrow !text-sport">Direktori venue</p>
-            <h1 class="t-display mt-3 max-w-3xl !text-paper">Jelajahi Lapangan &amp; Fasilitas Olahraga</h1>
+            <p class="t-eyebrow !text-sport">Direktori venue · Kabupaten Banyuwangi</p>
+            <h1 class="t-display mt-3 max-w-3xl !text-paper">Jelajahi Lapangan &amp; Fasilitas Olahraga di Banyuwangi</h1>
             <p class="mt-4 max-w-2xl text-base leading-relaxed text-paper/75 sm:text-lg">
-                Bandingkan venue futsal, mini soccer, badminton, basket, hingga pusat kebugaran berdasarkan kota, kategori, dan kisaran harga.
+                Bandingkan venue futsal, mini soccer, badminton, basket, hingga pusat kebugaran di berbagai kecamatan Kabupaten Banyuwangi.
             </p>
         </div>
     </section>
@@ -23,15 +23,15 @@
                         <label for="cat-search" class="mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase">Cari venue atau area</label>
                         <div class="relative">
                             <x-ui.icon name="search" size="size-4" class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
-                            <input id="cat-search" data-cat-search type="search" placeholder="Nama venue, kecamatan, kota..."
+                            <input id="cat-search" data-cat-search type="search" placeholder="Nama venue atau kecamatan di Banyuwangi..."
                                    class="h-11 w-full rounded-control border border-line bg-paper pr-3.5 pl-10 text-sm text-ink placeholder:text-muted/70 focus:border-forest">
                         </div>
                     </div>
 
                     <div>
-                        <label for="cat-city" class="mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase">Lokasi</label>
+                        <label for="cat-city" class="mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase">Wilayah Banyuwangi</label>
                         <select id="cat-city" data-cat-city class="h-11 w-full rounded-control border border-line bg-paper px-3 text-sm text-ink focus:border-forest">
-                            <option value="semua">Semua kota</option>
+                            <option value="semua">Semua Wilayah Banyuwangi</option>
                             @foreach ($cities as $city)
                                 <option value="{{ $city }}">{{ $city }}</option>
                             @endforeach
@@ -138,7 +138,7 @@
 
             {{-- Empty State --}}
             <div data-cat-empty hidden class="mt-6">
-                <x-ui.empty-state title="Tidak ada venue yang cocok" description="Coba ubah kata kunci pencarian, kota, atau rentang harga yang dipilih.">
+                <x-ui.empty-state title="Tidak ada venue yang cocok" description="Coba ubah kata kunci pencarian, wilayah Banyuwangi, atau rentang harga yang dipilih.">
                     <x-ui.button type="button" variant="outline" size="sm" data-cat-reset>Reset semua filter</x-ui.button>
                 </x-ui.empty-state>
             </div>
