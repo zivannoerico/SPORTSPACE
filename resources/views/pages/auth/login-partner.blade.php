@@ -23,23 +23,21 @@
     <h1 class="t-title">Selamat Datang Kembali, Mitra.</h1>
     <p class="t-meta mt-2">Kelola venue olahraga dan pantau aktivitas pemesanan melalui SportSpace.</p>
 
-    <form data-demo-form novalidate class="mt-7 space-y-5">
-        <div data-demo-error hidden>
-            <x-ui.alert tone="danger" title="Data login belum lengkap">
-                Masukkan email usaha terdaftar dan kata sandi akun mitra.
-            </x-ui.alert>
-        </div>
+    <form method="POST" action="{{ route('login.partner.store') }}" class="mt-7 space-y-5">
+        @csrf
 
-        <div data-demo-feedback hidden>
-            <x-ui.alert tone="success" title="Validasi tampilan berhasil">
-                Autentikasi backend belum aktif. Lanjut ke <a href="{{ url('/partner') }}" class="font-semibold underline">Dashboard Mitra</a>.
+        @if ($errors->any())
+            <x-ui.alert tone="danger" title="Gagal masuk">
+                {{ $errors->first() }}
             </x-ui.alert>
-        </div>
+        @endif
 
         <x-ui.field
-            name="partner_email"
+            name="email"
             label="Email Usaha / Pengelola"
             type="email"
+            :value="old('email')"
+            :error="$errors->first('email')"
             placeholder="owner@venue.id"
             autocomplete="email"
             required
@@ -59,7 +57,7 @@
         </x-ui.password-field>
 
         <label class="flex cursor-pointer items-center gap-2.5 text-sm text-ink select-none">
-            <input type="checkbox" class="size-4 rounded border-line accent-deep">
+            <input type="checkbox" name="remember" value="1" @checked(old('remember')) class="size-4 rounded border-line accent-deep">
             <span>Tetap masuk di perangkat ini</span>
         </label>
 

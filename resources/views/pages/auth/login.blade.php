@@ -23,25 +23,23 @@
     <h1 class="t-title">Selamat Datang Kembali</h1>
     <p class="t-meta mt-2">Masuk ke akun pelanggan SportSpace untuk melanjutkan pemesanan lapanganmu.</p>
 
-    <form data-demo-form novalidate class="mt-7 space-y-5">
-        <div data-demo-error hidden>
-            <x-ui.alert tone="danger" title="Data belum lengkap">
-                Masukkan email atau nomor HP serta kata sandi untuk melanjutkan.
-            </x-ui.alert>
-        </div>
+    <form method="POST" action="{{ route('login.store') }}" class="mt-7 space-y-5">
+        @csrf
 
-        <div data-demo-feedback hidden>
-            <x-ui.alert tone="success" title="Validasi tampilan berhasil">
-                Autentikasi backend belum aktif. Kamu bisa langsung melihat <a href="{{ url('/customer') }}" class="font-semibold underline">Dashboard Customer</a>.
+        @if ($errors->any())
+            <x-ui.alert tone="danger" title="Gagal masuk">
+                {{ $errors->first() }}
             </x-ui.alert>
-        </div>
+        @endif
 
         <x-ui.field
             name="email"
-            label="Email atau Nomor WhatsApp"
-            type="text"
-            placeholder="nama@email.com atau 0812xxxx"
-            autocomplete="username"
+            label="Alamat Email"
+            type="email"
+            :value="old('email')"
+            :error="$errors->first('email')"
+            placeholder="nama@email.com"
+            autocomplete="email"
             required
         />
 
@@ -59,7 +57,7 @@
         </x-ui.password-field>
 
         <label class="flex cursor-pointer items-center gap-2.5 text-sm text-ink select-none">
-            <input type="checkbox" class="size-4 rounded border-line accent-deep">
+            <input type="checkbox" name="remember" value="1" @checked(old('remember')) class="size-4 rounded border-line accent-deep">
             <span>Ingat saya di perangkat ini</span>
         </label>
 

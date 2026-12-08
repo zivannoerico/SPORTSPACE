@@ -85,6 +85,63 @@ export function initUI() {
         });
     });
 
+    // 4b. Multi-file image preview & remove/replace before submit
+    document.querySelectorAll('[data-multi-upload]').forEach((root) => {
+        const input = root.querySelector('[data-multi-upload-input]');
+        const list = root.querySelector('[data-multi-upload-list]');
+        if (!input || !list) return;
+
+        let selectedFiles = [];
+
+        const syncInput = () => {
+            const dt = new DataTransfer();
+            selectedFiles.forEach((f) => dt.items.add(f));
+            input.files = dt.files;
+        };
+
+        const render = () => {
+            list.innerHTML = '';
+            list.hidden = selectedFiles.length === 0;
+
+            selectedFiles.forEach((file, idx) => {
+                const card = document.createElement('div');
+                card.className = 'relative overflow-hidden rounded-control border border-line bg-mist';
+
+                const img = document.createElement('img');
+                img.alt = file.name;
+                img.className = 'aspect-[16/10] w-full object-cover';
+
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.setAttribute('aria-label', 'Hapus foto ' + file.name);
+                removeBtn.className = 'absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-deep/85 text-xs font-bold text-paper hover:bg-danger';
+                removeBtn.textContent = '×';
+                removeBtn.addEventListener('click', () => {
+                    selectedFiles.splice(idx, 1);
+                    syncInput();
+                    render();
+                });
+
+                card.appendChild(img);
+                card.appendChild(removeBtn);
+                list.appendChild(card);
+            });
+        };
+
+        input.addEventListener('change', () => {
+            const incoming = [...(input.files || [])].filter((f) => f.type.startsWith('image/'));
+            selectedFiles = [...selectedFiles, ...incoming].slice(0, 8);
+            syncInput();
+            render();
+        });
+    });
+
     // 5. Tabs
     document.querySelectorAll('[data-tab-group]').forEach((group) => {
         const buttons = [...group.querySelectorAll('[data-tab-btn]')];

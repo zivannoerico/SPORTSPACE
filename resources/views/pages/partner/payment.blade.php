@@ -1,59 +1,105 @@
 @extends('layouts.partner')
 
-@section('title', 'Informasi Pembayaran')
-@section('page_title', 'Informasi Rekening & Pembayaran')
-@section('page_subtitle', 'Atur rekening penerimaan transfer manual dan pratinjau instruksi bagi pelanggan.')
+@section('title', 'Rekening Pembayaran Venue')
+@section('page_title', 'Rekening Pembayaran')
+@section('page_subtitle', 'Kelola rekening tujuan transfer yang tampil ke pelanggan saat pembayaran booking.')
 
 @section('content')
-    <div class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-        <section class="rounded-panel border border-line bg-white p-6">
-            <h2 class="t-heading">Detail Rekening Bank</h2>
-            <p class="t-meta mt-1 text-xs">Rekening ini ditampilkan kepada pelanggan saat menyelesaikan pembayaran manual.</p>
+    @include('pages.partner.partials.venue-selector', ['routeName' => 'partner.payment'])
 
-            <form data-demo-form novalidate class="mt-6 space-y-4">
-                <div data-demo-error hidden><x-ui.alert tone="danger">Lengkapi nama bank, nomor rekening, dan nama pemilik.</x-ui.alert></div>
-                <div data-demo-feedback hidden><x-ui.alert tone="success">Informasi rekening diperbarui (pratinjau UI).</x-ui.alert></div>
-
-                <div>
-                    <label for="bank_name" class="mb-1.5 block text-sm font-medium text-ink">Nama Bank</label>
-                    <select id="bank_name" required class="h-11 w-full rounded-control border border-line bg-white px-3 text-sm">
-                        <option selected>Bank Central Asia (BCA)</option>
-                        <option>Bank Mandiri</option>
-                        <option>Bank Negara Indonesia (BNI)</option>
-                        <option>Bank Rakyat Indonesia (BRI)</option>
-                    </select>
+    @if (! $activeVenue)
+        <x-ui.empty-state title="Belum ada venue terdaftar" description="Buat dan ajukan venue terlebih dahulu sebelum menambahkan rekening pembayaran." />
+    @else
+        <div class="grid gap-6 lg:grid-cols-2">
+            <div class="space-y-6">
+                <div class="rounded-2xl border border-ink/10 bg-white p-6 shadow-soft">
+                    <h2 class="font-display text-lg font-bold text-ink">Tambah Rekening Tujuan Transfer</h2>
+                    <p class="mt-1 text-xs text-muted">Pastikan nomor rekening valid dan sesuai dengan pemilik venue. Perubahan tidak memengaruhi snapshot transaksi lama.</p>
+                    <form method="POST" action="{{ route('partner.venues.payment-accounts.store', $activeVenue) }}" class="mt-5 space-y-4">
+                        @csrf
+                        <x-ui.field name="bank_name" label="Nama Bank / E-Wallet" :value="old('bank_name')" placeholder="BCA / BRI / Mandiri / QRIS" required />
+                        <x-ui.field name="account_number" label="Nomor Rekening" :value="old('account_number')" placeholder="1234567890" required />
+                        <x-ui.field name="account_holder" label="Atas Nama" :value="old('account_holder')" placeholder="CV Sport Arena Banyuwangi" required />
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <div>
+                                <label for="account_status" class="mb-1.5 block text-sm font-medium text-ink">Status</label>
+                                <select id="account_status" name="status" class="h-11 w-full rounded-control border border-line bg-white px-3.5 text-sm text-ink focus:border-forest focus:outline-none">
+                                    <option value="active">Aktif</option>
+                                    <option value="inactive">Nonaktif</option>
+                                </select>
+                            </div>
+                            <label class="flex items-center gap-2 pt-6 text-xs font-semibold text-ink">
+                                <input type="checkbox" name="is_primary" value="1" @checked(old('is_primary', $accounts->isEmpty())) class="size-4 accent-deep" />
+                                Jadikan rekening utama
+                            </label>
+                        </div>
+                        <x-ui.button type="submit" variant="primary" :disabled="$activeVenue->status !== 'approved'">Simpan Rekening</x-ui.button>
+                    </form>
                 </div>
 
-                <x-ui.field name="account_number" label="Nomor Rekening" value="5210 8841 90" required />
-                <x-ui.field name="account_holder" label="Nama Pemilik Rekening" value="PT Arena Garuda Olahraga" required />
+                <div class="rounded-2xl border border-ink/10 bg-white p-6 shadow-soft">
+                    <h3 class="font-display text-base font-bold text-ink">Daftar Rekening Terdaftar</h3>
+                    <div class="mt-4 space-y-3">
+                        @forelse ($accounts as $account)
+                            <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink/10 bg-sand/70 p-4">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-display text-sm font-bold text-ink">{{ $account->bank_name }}</span>
+                                        @if ($account->is_primary)
+                                            <x-ui.badge tone="success">Utama</x-ui.badge>
+                                        @endif
+                                        <x-ui.badge :tone="$account->status === 'active' ? 'info' : 'neutral'">
+                                            {{ $account->status === 'active' ? 'Aktif' : 'Nonaktif' }}
+                                        </x-ui.badge>
+                                    </div>
+                                    <p class="mt-1 font-mono text-sm font-semibold text-ink">{{ $account->account_number }}</p>
+                                    <p class="text-xs text-muted">a.n. {{ $account->account_holder }}</p>
+                                </div>
 
-                <div>
-                    <label for="pay_note" class="mb-1.5 block text-sm font-medium text-ink">Catatan Tambahan untuk Pelanggan</label>
-                    <textarea id="pay_note" rows="3" class="w-full rounded-control border border-line bg-white p-3 text-sm">Mohon cantumkan kode booking pada berita transfer dan unggah bukti pembayaran maksimal 2 jam setelah pemesanan.</textarea>
+                                @if ($activeVenue->status === 'approved')
+                                    <div class="flex items-center gap-2">
+                                        @if (! $account->is_primary)
+                                            <form method="POST" action="{{ route('partner.venues.payment-accounts.update', [$activeVenue, $account]) }}">
+                                                @csrf
+                                                @method('PUT')
+                                                <input type="hidden" name="bank_name" value="{{ $account->bank_name }}">
+                                                <input type="hidden" name="account_number" value="{{ $account->account_number }}">
+                                                <input type="hidden" name="account_holder" value="{{ $account->account_holder }}">
+                                                <input type="hidden" name="status" value="active">
+                                                <input type="hidden" name="is_primary" value="1">
+                                                <x-ui.button type="submit" variant="outline" size="sm">Jadikan Utama</x-ui.button>
+                                            </form>
+                                        @endif
+                                        <form method="POST" action="{{ route('partner.venues.payment-accounts.destroy', [$activeVenue, $account]) }}" onsubmit="return confirm('Hapus rekening pembayaran ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <x-ui.button type="submit" variant="ghost" size="sm">Hapus</x-ui.button>
+                                        </form>
+                                    </div>
+                                @endif
+                            </div>
+                        @empty
+                            <p class="text-xs text-muted">Belum ada rekening pembayaran terdaftar untuk venue ini.</p>
+                        @endforelse
+                    </div>
                 </div>
-
-                <x-ui.button type="submit" variant="primary">Simpan Informasi Pembayaran</x-ui.button>
-            </form>
-        </section>
-
-        {{-- Live Instruction Preview --}}
-        <aside class="rounded-panel border border-line bg-deep p-6 text-paper">
-            <p class="t-eyebrow !text-sport">Pratinjau instruksi pelanggan</p>
-            <h2 class="t-heading mt-2 !text-paper">Instruksi Transfer Manual</h2>
-            <p class="mt-2 text-xs text-paper/75">Tampilan yang akan dilihat pelanggan pada halaman detail booking:</p>
-
-            <div class="mt-5 rounded-control bg-paper/10 p-4 text-sm">
-                <p class="text-xs text-paper/65">Bank Tujuan</p>
-                <p class="font-semibold text-paper">Bank Central Asia (BCA)</p>
-                <p class="mt-3 text-xs text-paper/65">Nomor Rekening</p>
-                <p class="font-mono text-lg font-semibold tracking-wider text-sport">5210 8841 90</p>
-                <p class="mt-3 text-xs text-paper/65">Atas Nama</p>
-                <p class="font-semibold text-paper">PT Arena Garuda Olahraga</p>
             </div>
 
-            <p class="mt-4 text-xs leading-relaxed text-paper/75">
-                Mohon cantumkan kode booking pada berita transfer dan unggah bukti pembayaran maksimal 2 jam setelah pemesanan.
-            </p>
-        </aside>
-    </div>
+            <div class="h-fit rounded-2xl border border-ink/10 bg-deep p-6 text-white shadow-soft">
+                <p class="text-xs font-semibold uppercase tracking-[0.14em] text-lime">Pratinjau Instruksi ke Pelanggan</p>
+                <h3 class="mt-2 font-display text-xl font-bold">{{ $activeVenue->name }}</h3>
+                @if ($primaryAccount)
+                    <div class="mt-5 rounded-2xl border border-white/10 bg-white/5 p-5 text-sm">
+                        <p class="text-white/70">Silakan transfer ke rekening resmi venue:</p>
+                        <p class="mt-2 font-display text-2xl font-extrabold text-lime">{{ $primaryAccount->bank_name }} • {{ $primaryAccount->account_number }}</p>
+                        <p class="mt-1 text-white/80">a.n. {{ $primaryAccount->account_holder }}</p>
+                    </div>
+                @else
+                    <div class="mt-5 rounded-2xl border border-white/10 bg-white/5 p-5 text-sm text-white/75">
+                        Tambahkan minimal satu rekening aktif agar pelanggan dapat melihat instruksi transfer saat memesan.
+                    </div>
+                @endif
+            </div>
+        </div>
+    @endif
 @endsection

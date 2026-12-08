@@ -11,6 +11,30 @@
 @endsection
 
 @section('content')
+    @if (session('status'))
+        <div class="mb-6">
+            <x-ui.alert tone="success">{{ session('status') }}</x-ui.alert>
+        </div>
+    @endif
+
+    @if (isset($profile) && $profile->status !== 'approved')
+        <div class="mb-6">
+            @if ($profile->status === 'pending')
+                <x-ui.alert tone="warning" title="Akun Mitra Menunggu Persetujuan">
+                    Pengajuan usaha <strong>{{ $profile->business_name }}</strong> ({{ $profile->district }}) sedang ditinjau oleh Super Admin. Fitur manajemen venue akan terbuka setelah akun disetujui.
+                </x-ui.alert>
+            @elseif ($profile->status === 'rejected')
+                <x-ui.alert tone="danger" title="Pengajuan Mitra Ditolak">
+                    Alasan penolakan: {{ $profile->rejection_reason ?? 'Data pengajuan belum memenuhi syarat.' }}
+                </x-ui.alert>
+            @elseif ($profile->status === 'suspended')
+                <x-ui.alert tone="danger" title="Akun Mitra Ditangguhkan">
+                    Akun mitra Anda sedang ditangguhkan oleh Super Admin.
+                </x-ui.alert>
+            @endif
+        </div>
+    @endif
+
     <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <x-ui.stat label="Total Venue" value="3" meta="2 disetujui · 1 menunggu review" />
         <x-ui.stat label="Lapangan &amp; Paket" value="11" meta="8 lapangan + 3 paket gym" />

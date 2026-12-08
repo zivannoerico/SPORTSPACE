@@ -18,24 +18,20 @@
     <h1 class="t-title mt-2">Buat Akun SportSpace</h1>
     <p class="t-meta mt-2">Lengkapi data singkat di bawah ini untuk mulai memesan lapangan.</p>
 
-    <form data-demo-form novalidate class="mt-7 space-y-4">
-        <div data-demo-error hidden>
-            <x-ui.alert tone="danger" title="Formulir belum lengkap">
-                Periksa kolom yang ditandai dan pastikan kamu menyetujui syarat penggunaan.
-            </x-ui.alert>
-        </div>
+    <form method="POST" action="{{ route('register.store') }}" class="mt-7 space-y-4">
+        @csrf
 
-        <div data-demo-feedback hidden>
-            <x-ui.alert tone="success" title="Validasi tampilan berhasil">
-                Data lolos pengecekan form frontend. Lihat <a href="{{ url('/customer') }}" class="font-semibold underline">Dashboard Customer</a>.
+        @if ($errors->any())
+            <x-ui.alert tone="danger" title="Periksa data pendaftaran">
+                {{ $errors->first() }}
             </x-ui.alert>
-        </div>
+        @endif
 
-        <x-ui.field name="name" label="Nama Lengkap" placeholder="Contoh: Raka Pratama" autocomplete="name" required />
+        <x-ui.field name="name" label="Nama Lengkap" :value="old('name')" :error="$errors->first('name')" placeholder="Contoh: Raka Pratama" autocomplete="name" required />
 
         <div class="grid gap-4 sm:grid-cols-2">
-            <x-ui.field name="email" label="Alamat Email" type="email" placeholder="raka@email.com" autocomplete="email" required />
-            <x-ui.field name="phone" label="Nomor WhatsApp" type="tel" placeholder="0812-3456-7890" hint="Untuk info konfirmasi booking" required />
+            <x-ui.field name="email" label="Alamat Email" type="email" :value="old('email')" :error="$errors->first('email')" placeholder="raka@email.com" autocomplete="email" required />
+            <x-ui.field name="whatsapp_number" label="Nomor WhatsApp" type="tel" :value="old('whatsapp_number')" :error="$errors->first('whatsapp_number')" placeholder="0812-3456-7890" hint="Untuk info konfirmasi booking" required />
         </div>
 
         <x-ui.password-field
@@ -58,7 +54,7 @@
         />
 
         <label class="flex cursor-pointer items-start gap-2.5 pt-1 text-sm text-muted">
-            <input type="checkbox" required class="mt-0.5 size-4 rounded border-line accent-deep">
+            <input type="checkbox" name="terms" value="1" @checked(old('terms')) required class="mt-0.5 size-4 rounded border-line accent-deep">
             <span>Saya menyetujui Syarat &amp; Ketentuan serta Kebijakan Privasi SportSpace.</span>
         </label>
 

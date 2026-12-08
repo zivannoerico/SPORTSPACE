@@ -63,9 +63,12 @@
                     <a href="{{ url('/') }}" class="inline-flex items-center gap-1.5 text-paper/75 hover:text-sport">
                         <x-ui.icon name="arrow-left" size="size-3.5" /> Website publik
                     </a>
-                    <a href="{{ url('/login') }}" class="inline-flex items-center gap-1 text-paper/65 hover:text-paper">
-                        <x-ui.icon name="logout" size="size-3.5" /> Keluar
-                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="inline-flex items-center gap-1 text-paper/65 hover:text-paper">
+                            <x-ui.icon name="logout" size="size-3.5" /> Keluar
+                        </button>
+                    </form>
                 </div>
             </div>
         </aside>
