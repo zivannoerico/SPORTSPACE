@@ -22,7 +22,12 @@
         };
     @endphp
 
-    <div id="action-feedback" hidden class="mb-5 rounded-panel border border-forest/30 bg-sport/30 p-4 text-sm font-medium text-deep"></div>
+    @if (session('status'))
+        <div class="mb-5"><x-ui.alert tone="success">{{ session('status') }}</x-ui.alert></div>
+    @endif
+    @if ($errors->any())
+        <div class="mb-5"><x-ui.alert tone="danger">{{ $errors->first() }}</x-ui.alert></div>
+    @endif
 
     <div class="grid gap-6 lg:grid-cols-[1.35fr_0.9fr] lg:items-start">
         <div class="space-y-6">
@@ -63,9 +68,9 @@
                 <ol class="mt-5 space-y-4">
                     @foreach ([
                         ['Pesanan dibuat', 'Booking tercatat pada sistem dengan kode ' . $booking['code'], true],
-                        ['Pembayaran manual', 'Transfer ke rekening venue dan unggah bukti pembayaran', in_array($booking['status'], ['waiting_verification', 'confirmed', 'completed'])],
-                        ['Verifikasi pembayaran', 'Pemeriksaan kesesuaian nominal transfer oleh admin/mitra', in_array($booking['status'], ['confirmed', 'completed'])],
-                        ['Booking terkonfirmasi', 'Siap digunakan sesuai jadwal di lokasi venue', in_array($booking['status'], ['confirmed', 'completed'])],
+                        ['Pembayaran manual', 'Transfer ke rekening venue dan unggah bukti pembayaran', in_array($booking['raw_status'] ?? '', ['pending_verification', 'confirmed', 'completed'], true)],
+                        ['Verifikasi pembayaran', 'Pemeriksaan kesesuaian nominal transfer oleh admin', in_array($booking['raw_status'] ?? '', ['confirmed', 'completed'], true)],
+                        ['Booking terkonfirmasi', 'Siap digunakan sesuai jadwal di lokasi venue', in_array($booking['raw_status'] ?? '', ['confirmed', 'completed'], true)],
                     ] as [$stepTitle, $stepDesc, $done])
                         <li class="flex items-start gap-3">
                             <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full {{ $done ? 'bg-deep text-sport' : 'border border-line bg-mist text-muted' }}">
@@ -78,40 +83,70 @@
                         </li>
                     @endforeach
                 </ol>
+
+                @if (isset($bookingModel) && $bookingModel->statusHistories->isNotEmpty())
+                    <div class="mt-6 border-t border-line pt-4">
+                        <p class="text-xs font-semibold tracking-wider text-muted uppercase">Riwayat Perubahan Status</p>
+                        <ul class="mt-3 space-y-2 text-xs text-muted">
+                            @foreach ($bookingModel->statusHistories as $history)
+                                <li class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-ink">
+                                        <strong class="font-medium">{{ $history->new_status }}</strong>
+                                        @if ($history->reason)
+                                            — {{ $history->reason }}
+                                        @endif
+                                    </span>
+                                    <span>{{ $history->created_at?->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') }} WIB</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
             </section>
 
             {{-- Payment Proof Upload UI --}}
             <section class="rounded-panel border border-line bg-white p-6" data-upload-root>
                 <h2 class="t-heading">Bukti Pembayaran Manual</h2>
-                <p class="t-meta mt-1">Transfer ke rekening berikut lalu unggah foto atau tangkapan layar bukti transfer (pratinjau UI).</p>
+                <p class="t-meta mt-1">Transfer ke rekening berikut lalu unggah foto atau tangkapan layar bukti transfer.</p>
 
                 <div class="mt-4 rounded-control border border-line bg-paper p-4 text-sm">
                     <p class="text-xs font-semibold tracking-wider text-muted uppercase">Rekening Tujuan</p>
                     <p class="mt-1 font-semibold text-deep">{{ $booking['bank'] }}</p>
                     <p class="mt-1 text-xs text-muted">Nominal transfer: <strong class="text-deep">Rp{{ number_format($booking['total'], 0, ',', '.') }}</strong></p>
+                    @if ($booking['raw_status'] === 'pending_payment' && isset($bookingModel) && $bookingModel->expires_at)
+                        <p class="mt-1 text-xs text-amber-800">Batas pembayaran: <strong>{{ $bookingModel->expires_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') }} WIB</strong></p>
+                    @endif
                 </div>
 
-                <form data-demo-form class="mt-5 space-y-4">
-                    <label class="flex cursor-pointer flex-col items-center justify-center rounded-panel border-2 border-dashed border-line bg-paper/70 px-6 py-8 text-center transition-colors hover:border-forest">
-                        <x-ui.icon name="upload" size="size-6" class="text-forest" />
-                        <span class="mt-2 text-sm font-semibold text-deep">Pilih gambar bukti transfer</span>
-                        <span class="mt-1 text-xs text-muted" data-upload-name>Format JPG, PNG, atau WEBP (maks. 2 MB)</span>
-                        <input type="file" accept="image/*" data-upload-input class="sr-only" required>
-                    </label>
-
-                    <img data-upload-preview hidden alt="Pratinjau bukti transfer" class="max-h-56 w-full rounded-control border border-line object-contain bg-mist">
-
-                    <div data-demo-error hidden>
-                        <x-ui.alert tone="danger">Pilih file bukti transfer terlebih dahulu.</x-ui.alert>
+                @if (! empty($booking['rejection_reason']))
+                    <div class="mt-4">
+                        <x-ui.alert tone="danger" title="Pembayaran ditolak">{{ $booking['rejection_reason'] }}</x-ui.alert>
                     </div>
-                    <div data-demo-feedback hidden>
-                        <x-ui.alert tone="success" title="Bukti transfer siap dikirim (contoh UI)">
-                            Status akan berubah menjadi Menunggu Verifikasi saat backend aktif.
-                        </x-ui.alert>
-                    </div>
+                @endif
 
-                    <x-ui.button type="submit" variant="primary">Kirim Bukti Pembayaran</x-ui.button>
-                </form>
+                @if (isset($bookingModel) && $bookingModel->payment?->proof_path)
+                    <div class="mt-4">
+                        <p class="mb-2 text-xs font-semibold tracking-wider text-muted uppercase">Bukti Terunggah</p>
+                        <img src="{{ route('payments.proof', $bookingModel->payment) }}" alt="Bukti transfer {{ $booking['code'] }}"
+                             class="max-h-64 w-full rounded-control border border-line object-contain bg-mist">
+                    </div>
+                @endif
+
+                @if (in_array($booking['raw_status'] ?? '', ['pending_payment', 'rejected'], true))
+                    <form method="POST" action="{{ route('customer.bookings.payment-proof.store', $booking['code']) }}" enctype="multipart/form-data" class="mt-5 space-y-4">
+                        @csrf
+                        <label class="flex cursor-pointer flex-col items-center justify-center rounded-panel border-2 border-dashed border-line bg-paper/70 px-6 py-8 text-center transition-colors hover:border-forest">
+                            <x-ui.icon name="upload" size="size-6" class="text-forest" />
+                            <span class="mt-2 text-sm font-semibold text-deep">Pilih gambar bukti transfer</span>
+                            <span class="mt-1 text-xs text-muted" data-upload-name>Format JPG, PNG, atau WEBP (maks. 2 MB)</span>
+                            <input type="file" name="proof" accept="image/jpeg,image/png,image/webp" data-upload-input class="sr-only" required>
+                        </label>
+
+                        <img data-upload-preview hidden alt="Pratinjau bukti transfer" class="max-h-56 w-full rounded-control border border-line object-contain bg-mist">
+
+                        <x-ui.button type="submit" variant="primary">Kirim Bukti Pembayaran</x-ui.button>
+                    </form>
+                @endif
             </section>
         </div>
 
@@ -136,10 +171,10 @@
                 <p class="mt-3 text-xs text-muted">Status pembayaran: <strong class="text-deep">{{ $booking['payment_status'] }}</strong></p>
             </section>
 
-            @if (!in_array($booking['status'], ['completed', 'cancelled']))
+            @if (in_array($booking['raw_status'] ?? '', ['pending_payment', 'rejected'], true))
                 <section class="rounded-panel border border-line bg-white p-6">
                     <h2 class="t-heading">Perlu membatalkan?</h2>
-                    <p class="t-meta mt-1.5 text-xs">Pengajuan pembatalan hanya contoh antarmuka dan belum mengubah data.</p>
+                    <p class="t-meta mt-1.5 text-xs">Pembatalan hanya tersedia sebelum pembayaran dikonfirmasi.</p>
                     <x-ui.button type="button" variant="outline" size="sm" class="mt-4 w-full !border-red-300 !text-red-800 hover:!bg-red-50" data-modal-open="cancel-booking-modal">
                         Batalkan Booking
                     </x-ui.button>
@@ -149,17 +184,19 @@
     </div>
 
     <x-ui.modal id="cancel-booking-modal" title="Konfirmasi Pembatalan Booking" size="sm">
-        <p class="text-sm text-muted">Kamu yakin ingin membatalkan booking <strong class="text-deep">{{ $booking['code'] }}</strong> di {{ $booking['venue'] }}?</p>
-        <div class="mt-4">
-            <label for="cancel_reason" class="mb-1.5 block text-sm font-medium text-ink">Alasan pembatalan (opsional)</label>
-            <textarea id="cancel_reason" rows="2" placeholder="Contoh: Jadwal tim berubah..." class="w-full rounded-control border border-line bg-white p-3 text-sm"></textarea>
-        </div>
-        <div class="mt-6 flex justify-end gap-2">
-            <x-ui.button type="button" variant="outline" size="sm" data-modal-close>Batal</x-ui.button>
-            <x-ui.button type="button" variant="primary" size="sm" class="!bg-danger hover:!bg-red-800"
-                         data-action-toast="Simulasi pembatalan tercatat (frontend only — tidak ada perubahan database).">
-                Ya, Batalkan
-            </x-ui.button>
-        </div>
+        <form method="POST" action="{{ route('customer.bookings.cancel', $booking['code']) }}">
+            @csrf
+            <p class="text-sm text-muted">Kamu yakin ingin membatalkan booking <strong class="text-deep">{{ $booking['code'] }}</strong> di {{ $booking['venue'] }}?</p>
+            <div class="mt-4">
+                <label for="cancel_reason" class="mb-1.5 block text-sm font-medium text-ink">Alasan pembatalan</label>
+                <textarea id="cancel_reason" name="reason" rows="2" required minlength="5" placeholder="Contoh: Jadwal tim berubah..." class="w-full rounded-control border border-line bg-white p-3 text-sm"></textarea>
+            </div>
+            <div class="mt-6 flex justify-end gap-2">
+                <x-ui.button type="button" variant="outline" size="sm" data-modal-close>Batal</x-ui.button>
+                <x-ui.button type="submit" variant="primary" size="sm" class="!bg-danger hover:!bg-red-800">
+                    Ya, Batalkan
+                </x-ui.button>
+            </div>
+        </form>
     </x-ui.modal>
 @endsection

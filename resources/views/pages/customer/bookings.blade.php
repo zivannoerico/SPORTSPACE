@@ -84,8 +84,12 @@
             @endforeach
         </div>
 
-        <div data-filter-empty hidden>
-            <x-ui.empty-state title="Tidak ada booking pada status ini" description="Coba pilih tab status lain atau ubah kata kunci pencarian." />
+        <div data-filter-empty @if(count($bookings) > 0) hidden @endif>
+            <x-ui.empty-state title="Tidak ada booking pada status ini" description="Coba pilih tab status lain atau buat reservasi baru." />
         </div>
+
+        @if (isset($paginator))
+            <x-ui.pagination :paginator="$paginator" />
+        @endif
     </div>
 @endsection

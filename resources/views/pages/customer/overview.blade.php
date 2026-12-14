@@ -15,10 +15,10 @@
     <section class="rounded-panel bg-deep p-6 text-paper sm:p-8">
         <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div class="max-w-xl">
-                <p class="t-eyebrow !text-sport">Selamat datang, Raka</p>
+                <p class="t-eyebrow !text-sport">Selamat datang, {{ auth()->user()->name }}</p>
                 <h1 class="t-title mt-2 !text-paper">Siap untuk jadwal main minggu ini?</h1>
                 <p class="mt-2 text-sm text-paper/75">
-                    Kamu memiliki 1 jadwal terkonfirmasi, 1 menunggu verifikasi pembayaran, dan 1 menunggu unggah bukti transfer (data contoh).
+                    Kamu memiliki {{ $stats['upcoming'] ?? 0 }} jadwal terkonfirmasi, {{ $stats['pending_verification'] ?? 0 }} menunggu verifikasi, dan {{ $stats['pending_payment'] ?? 0 }} menunggu pembayaran.
                 </p>
             </div>
             <div class="flex flex-wrap gap-2.5">
@@ -30,10 +30,10 @@
 
     {{-- Summary Stats --}}
     <section class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <x-ui.stat label="Total Booking" value="5" meta="Data contoh 30 hari terakhir" />
-        <x-ui.stat label="Jadwal Mendatang" value="2" meta="Futsal &amp; Mini Soccer" />
-        <x-ui.stat label="Menunggu Aksi" value="1" meta="Belum unggah bukti transfer" />
-        <x-ui.stat label="Total Pengeluaran" value="Rp1.177.500" meta="Estimasi data contoh" />
+        <x-ui.stat label="Total Booking" :value="$stats['total_bookings'] ?? count($bookings)" meta="Semua riwayat reservasi" />
+        <x-ui.stat label="Jadwal Mendatang" :value="$stats['upcoming'] ?? 0" meta="Sudah terkonfirmasi" />
+        <x-ui.stat label="Menunggu Pembayaran" :value="$stats['pending_payment'] ?? 0" meta="Belum unggah bukti transfer" />
+        <x-ui.stat label="Menunggu Verifikasi" :value="$stats['pending_verification'] ?? 0" meta="Sedang diperiksa admin" />
     </section>
 
     {{-- Upcoming + Recent Activity --}}
@@ -45,12 +45,13 @@
             </div>
 
             <div class="mt-5 divide-y divide-line">
-                @foreach (array_slice($bookings, 0, 3) as $b)
+                @forelse (array_slice($bookings, 0, 5) as $b)
                     @php
                         $tone = match($b['status']) {
                             'confirmed' => 'success',
                             'waiting_verification' => 'warning',
                             'waiting_payment' => 'info',
+                            'rejected', 'cancelled' => 'danger',
                             default => 'neutral',
                         };
                     @endphp
@@ -68,32 +69,26 @@
                         </div>
                         <div class="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
                             <p class="font-display font-semibold text-deep">Rp{{ number_format($b['total'], 0, ',', '.') }}</p>
-                            <a href="{{ url('/customer/bookings/' . $b['code']) }}" class="text-xs font-semibold text-forest hover:text-deep">Detail &rarr;</a>
+                            <a href="{{ route('customer.bookings.show', $b['code']) }}" class="text-xs font-semibold text-forest hover:text-deep">Detail &rarr;</a>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    <p class="py-4 text-sm text-muted">Belum ada booking. Yuk cari lapangan atau gym favoritmu!</p>
+                @endforelse
             </div>
         </section>
 
         <section class="rounded-panel border border-line bg-white p-6">
             <h2 class="t-heading">Aktivitas Terbaru</h2>
             <ol class="mt-5 space-y-4 border-l-2 border-line pl-4 text-sm">
-                <li>
-                    <p class="font-medium text-deep">Menunggu pembayaran — Verve Performance Gym</p>
-                    <p class="t-meta text-xs mt-0.5">Daily Pass · Hari ini, 09.15 WIB</p>
-                </li>
-                <li>
-                    <p class="font-medium text-deep">Bukti transfer diunggah — Blambangan Mini Soccer Park</p>
-                    <p class="t-meta text-xs mt-0.5">Menunggu verifikasi admin · Kemarin, 20.40 WIB</p>
-                </li>
-                <li>
-                    <p class="font-medium text-deep">Booking terkonfirmasi — Arena Garuda Futsal</p>
-                    <p class="t-meta text-xs mt-0.5">Kode SS-20261209-0412 · 5 Des 2026</p>
-                </li>
-                <li>
-                    <p class="font-medium text-deep">Sesi selesai — Smash Point Badminton Hall</p>
-                    <p class="t-meta text-xs mt-0.5">28 Nov 2026</p>
-                </li>
+                @forelse (array_slice($bookings, 0, 4) as $b)
+                    <li>
+                        <p class="font-medium text-deep">{{ $b['status_label'] }} — {{ $b['venue'] }}</p>
+                        <p class="t-meta text-xs mt-0.5">{{ $b['court'] }} · {{ $b['date'] }}</p>
+                    </li>
+                @empty
+                    <li class="text-muted">Belum ada aktivitas reservasi.</li>
+                @endforelse
             </ol>
         </section>
     </div>

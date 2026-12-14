@@ -2,72 +2,72 @@
 
 @section('title', 'Ringkasan Super Admin')
 @section('page_title', 'Ringkasan Platform SportSpace')
-@section('page_subtitle', 'Statistik operasional menyeluruh, tren booking, dan antrean verifikasi (data contoh).')
+@section('page_subtitle', 'Statistik operasional menyeluruh, antrean verifikasi, dan aktivitas platform.')
 
 @section('header_actions')
-    <x-ui.button href="{{ url('/admin/payments') }}" variant="primary" size="sm">Antrean Pembayaran (4)</x-ui.button>
+    <x-ui.button href="{{ route('admin.payments') }}" variant="primary" size="sm">
+        Antrean Pembayaran ({{ $stats['pending_payments'] ?? 0 }})
+    </x-ui.button>
 @endsection
 
 @section('content')
     <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <x-ui.stat label="Pelanggan" value="1.240" meta="+64 bulan ini" />
-        <x-ui.stat label="Mitra Aktif" value="38" meta="3 pengajuan baru" />
-        <x-ui.stat label="Total Venue" value="64" meta="2 menunggu review" />
-        <x-ui.stat label="Total Booking" value="892" meta="Data contoh" />
-        <x-ui.stat label="Nilai Transaksi" value="Rp184,5 jt" meta="Estimasi data contoh" accent />
+        <x-ui.stat label="Pelanggan" :value="$stats['customers'] ?? 0" meta="Akun role customer" />
+        <x-ui.stat label="Mitra Disetujui" :value="$stats['partners'] ?? 0" :meta="($stats['pending_partners'] ?? 0) . ' menunggu review'" />
+        <x-ui.stat label="Venue Aktif" :value="$stats['active_venues'] ?? 0" :meta="($stats['pending_venues'] ?? 0) . ' menunggu review'" />
+        <x-ui.stat label="Total Booking" :value="$stats['total_bookings'] ?? 0" meta="Seluruh platform" />
+        <x-ui.stat label="Pendapatan Terverifikasi" :value="'Rp' . number_format($stats['verified_revenue'] ?? 0, 0, ',', '.')" meta="Pembayaran verified" accent />
     </section>
 
     <div class="mt-8 grid gap-6 lg:grid-cols-[1.25fr_0.95fr]">
-        {{-- Booking Trends --}}
+        {{-- Recent Bookings --}}
         <section class="rounded-panel border border-line bg-white p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <h2 class="t-heading">Tren Booking Mingguan (Contoh)</h2>
-                    <p class="t-meta text-xs mt-0.5">Jumlah pesanan terkonfirmasi di semua kategori olahraga.</p>
+                    <h2 class="t-heading">Booking Terbaru</h2>
+                    <p class="t-meta text-xs mt-0.5">Transaksi terbaru lintas venue dan kategori olahraga.</p>
                 </div>
-                <x-ui.badge tone="neutral">6 Minggu Terakhir</x-ui.badge>
+                <a href="{{ route('admin.bookings') }}" class="text-sm font-semibold text-forest hover:text-deep">Lihat semua &rarr;</a>
             </div>
 
-            <div class="mt-8 grid h-52 grid-cols-6 items-end gap-3 border-b border-line pb-3">
-                @foreach ([
-                    ['M1', 52, '112'],
-                    ['M2', 64, '136'],
-                    ['M3', 60, '128'],
-                    ['M4', 78, '164'],
-                    ['M5', 86, '180'],
-                    ['M6', 96, '204'],
-                ] as [$wk, $h, $cnt])
-                    <div class="flex h-full flex-col items-center justify-end gap-2">
-                        <span class="text-xs font-semibold text-deep tabular-nums">{{ $cnt }}</span>
-                        <div class="w-full max-w-11 rounded-t-md {{ $wk === 'M6' ? 'bg-sport border border-deep/15' : 'bg-forest' }}" style="height: {{ $h }}%"></div>
+            <div class="mt-5 divide-y divide-line">
+                @forelse ($recentBookings ?? [] as $b)
+                    <div class="flex items-center justify-between gap-3 py-3 text-sm first:pt-0 last:pb-0">
+                        <div>
+                            <p class="font-semibold text-deep">{{ $b['customer'] }} — {{ $b['venue'] }}</p>
+                            <p class="font-mono text-xs text-muted">{{ $b['code'] }} · {{ $b['court'] }} · {{ $b['date'] }}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-display font-semibold text-deep">Rp{{ number_format($b['total'], 0, ',', '.') }}</p>
+                            <p class="text-xs text-muted">{{ $b['status_label'] }}</p>
+                        </div>
                     </div>
-                @endforeach
-            </div>
-            <div class="mt-2 grid grid-cols-6 text-center text-xs text-muted">
-                <span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span>
+                @empty
+                    <p class="py-4 text-sm text-muted">Belum ada transaksi booking.</p>
+                @endforelse
             </div>
         </section>
 
-        {{-- Recent Platform Activities --}}
+        {{-- Pending Payments Queue --}}
         <section class="rounded-panel border border-line bg-white p-6">
-            <h2 class="t-heading">Aktivitas Terbaru</h2>
+            <div class="flex items-center justify-between">
+                <h2 class="t-heading">Antrean Verifikasi Pembayaran</h2>
+                <a href="{{ route('admin.payments') }}" class="text-sm font-semibold text-forest hover:text-deep">Kelola &rarr;</a>
+            </div>
+
             <ol class="mt-5 space-y-4 border-l-2 border-line pl-4 text-sm">
-                <li>
-                    <p class="font-medium text-deep">Bukti pembayaran baru diunggah — SS-20261211-0518</p>
-                    <p class="t-meta text-xs mt-0.5">Blambangan Mini Soccer Park · 10 menit lalu · <a href="{{ url('/admin/payments') }}" class="font-semibold text-forest underline">Tinjau</a></p>
-                </li>
-                <li>
-                    <p class="font-medium text-deep">Pengajuan venue baru — Verve Performance Gym</p>
-                    <p class="t-meta text-xs mt-0.5">Kategori Gym · Kalipuro · 1 jam lalu · <a href="{{ url('/admin/venues') }}" class="font-semibold text-forest underline">Tinjau</a></p>
-                </li>
-                <li>
-                    <p class="font-medium text-deep">Pendaftaran mitra baru — Griya Sport Genteng</p>
-                    <p class="t-meta text-xs mt-0.5">Menunggu verifikasi · 3 jam lalu · <a href="{{ url('/admin/partners') }}" class="font-semibold text-forest underline">Tinjau</a></p>
-                </li>
-                <li>
-                    <p class="font-medium text-deep">Pembayaran disetujui — SS-20261209-0412</p>
-                    <p class="t-meta text-xs mt-0.5">Arena Garuda Futsal · Kemarin</p>
-                </li>
+                @forelse ($pendingPayments ?? [] as $payment)
+                    <li>
+                        <p class="font-medium text-deep">
+                            {{ $payment->booking?->customer?->name ?? '-' }} — Rp{{ number_format((float) $payment->amount, 0, ',', '.') }}
+                        </p>
+                        <p class="t-meta text-xs mt-0.5">
+                            {{ $payment->booking?->booking_code }} · {{ $payment->booking?->venue?->name ?? '-' }}
+                        </p>
+                    </li>
+                @empty
+                    <li class="text-muted">Tidak ada pembayaran yang menunggu verifikasi.</li>
+                @endforelse
             </ol>
         </section>
     </div>

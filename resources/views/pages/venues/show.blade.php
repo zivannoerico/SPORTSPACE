@@ -5,17 +5,11 @@
     $isGym = $venue['sport'] === 'gym';
     $gallery = $venue['gallery'] ?? [$venue['image']];
     $galleryCount = count($gallery);
-    $slots = [
-        ['label' => '08.00 - 09.00', 'avail' => true],
-        ['label' => '10.00 - 11.00', 'avail' => true],
-        ['label' => '16.00 - 17.00', 'avail' => false],
-        ['label' => '18.00 - 19.00', 'avail' => false],
-        ['label' => '19.00 - 20.00', 'avail' => true],
-        ['label' => '20.00 - 21.00', 'avail' => true],
-        ['label' => '21.00 - 22.00', 'avail' => true],
-        ['label' => '22.00 - 23.00', 'avail' => false],
-    ];
-    $defaultSlot = '19.00 - 20.00';
+    $slots = $initialAvailability['slots'] ?? [];
+    $firstAvailableSlot = collect($slots)->firstWhere('available', true);
+    $defaultSlot = $firstAvailableSlot['label'] ?? '';
+    $defaultStartTime = $firstAvailableSlot['start_time'] ?? '';
+    $defaultEndTime = $firstAvailableSlot['end_time'] ?? '';
 @endphp
 
 @section('title', $venue['name'])
@@ -249,7 +243,9 @@
                         </section>
 
                         {{-- Schedule & Time Slots --}}
-                        <section data-reveal aria-labelledby="jadwal-slot" class="border-t border-line pt-9">
+                        <section data-reveal aria-labelledby="jadwal-slot" class="border-t border-line pt-9"
+                                 data-availability-root
+                                 data-availability-url="{{ route('venues.availability', $venue['slug']) }}">
                             <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                                 <div>
                                     <h2 id="jadwal-slot" class="t-heading">Jadwal &amp; Slot Jam</h2>
@@ -258,6 +254,8 @@
                                 <div class="w-full sm:w-48">
                                     <label for="schedule_date_picker" class="sr-only">Pilih tanggal jadwal</label>
                                     <input id="schedule_date_picker" data-schedule-date type="date"
+                                           value="{{ $defaultDate ?? now('Asia/Jakarta')->toDateString() }}"
+                                           min="{{ now('Asia/Jakarta')->toDateString() }}"
                                            class="h-10 w-full rounded-control border border-line bg-white px-3 text-sm text-ink transition-[border-color,box-shadow] duration-150 focus:border-forest focus:ring-3 focus:ring-forest/15 focus:outline-none">
                                 </div>
                             </div>
@@ -269,12 +267,14 @@
                                 <span class="inline-flex items-center gap-1.5"><span class="size-3 rounded-xs border border-line bg-mist"></span> Tidak tersedia / Terisi</span>
                             </div>
 
-                            <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                                @foreach ($slots as $slot)
-                                    @php($isSelected = $slot['avail'] && $slot['label'] === $defaultSlot)
-                                    @if ($slot['avail'])
+                            <div data-slot-grid class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                                @forelse ($slots as $slot)
+                                    @php($isSelected = $slot['available'] && $slot['label'] === $defaultSlot)
+                                    @if ($slot['available'])
                                         <button type="button"
                                                 data-time-slot="{{ $slot['label'] }}"
+                                                data-start-time="{{ $slot['start_time'] }}"
+                                                data-end-time="{{ $slot['end_time'] }}"
                                                 data-selected="{{ $isSelected ? 'true' : 'false' }}"
                                                 aria-pressed="{{ $isSelected ? 'true' : 'false' }}"
                                                 class="group flex flex-col items-center justify-center rounded-control border px-3 py-3 text-center transition-all duration-150 focus-visible:outline-forest border-line bg-white text-deep hover:border-forest hover:bg-sport/15 data-[selected=true]:border-deep data-[selected=true]:bg-deep data-[selected=true]:text-paper">
@@ -287,15 +287,15 @@
                                         <div aria-disabled="true"
                                              class="flex cursor-not-allowed flex-col items-center justify-center rounded-control border border-line/80 bg-mist/80 px-3 py-3 text-center text-muted">
                                             <span class="text-sm font-medium tabular-nums opacity-75">{{ $slot['label'] }}</span>
-                                            <span class="mt-0.5 text-[11px] font-medium opacity-80">Terisi</span>
+                                            <span class="mt-0.5 text-[11px] font-medium opacity-80">
+                                                {{ match($slot['reason'] ?? 'booked') { 'blocked' => 'Diblokir', 'past' => 'Lewat', default => 'Terisi' } }}
+                                            </span>
                                         </div>
                                     @endif
-                                @endforeach
+                                @empty
+                                    <p class="col-span-full text-sm text-muted">Venue tutup atau belum memiliki jadwal operasional pada tanggal ini.</p>
+                                @endforelse
                             </div>
-
-                            <p class="t-meta mt-3.5 text-xs">
-                                Jadwal di atas adalah data contoh untuk simulasi antarmuka dan bukan ketersediaan real-time.
-                            </p>
                         </section>
                     @endif
 
@@ -319,60 +319,80 @@
                         </p>
                     </div>
 
-                    <form data-demo-form novalidate class="mt-5 space-y-4">
-                        <x-ui.field name="booking_date" label="{{ $isGym ? 'Tanggal mulai aktif' : 'Tanggal bermain' }}" type="date" required />
+                    <form method="POST" action="{{ route('customer.bookings.store') }}" data-booking-form class="mt-5 space-y-4">
+                        @csrf
+                        <input type="hidden" name="venue_id" value="{{ $venue['id'] }}">
+                        <input type="hidden" name="booking_type" value="{{ $isGym ? 'gym_package' : 'court_hourly' }}">
+
+                        @if ($errors->any())
+                            <x-ui.alert tone="danger">{{ $errors->first() }}</x-ui.alert>
+                        @endif
+
+                        <x-ui.field name="booking_date" label="{{ $isGym ? 'Tanggal mulai aktif' : 'Tanggal bermain' }}" type="date"
+                                    :value="old('booking_date', $defaultDate ?? now('Asia/Jakarta')->toDateString())"
+                                    min="{{ now('Asia/Jakarta')->toDateString() }}" required />
 
                         @if ($isGym)
                             <div>
                                 <label for="gym_plan" class="mb-1.5 block text-sm font-medium text-ink">Pilih paket</label>
-                                <select id="gym_plan"
+                                <select id="gym_plan" name="gym_package_id" required
                                         class="h-11 w-full rounded-control border border-line bg-white px-3 text-sm text-ink transition-[border-color,box-shadow] duration-150 hover:border-forest/45 focus:border-forest focus:ring-3 focus:ring-forest/15 focus:outline-none">
                                     @foreach ($venue['gym_packages'] as $pkg)
-                                        <option data-price="Rp{{ number_format($pkg['price'], 0, ',', '.') }}" data-unit="{{ strtolower($pkg['type']) }}">
+                                        <option value="{{ $pkg['id'] }}" data-price="Rp{{ number_format($pkg['price'], 0, ',', '.') }}" data-unit="{{ strtolower($pkg['type']) }}">
                                             {{ $pkg['name'] }} — Rp{{ number_format($pkg['price'], 0, ',', '.') }}
                                         </option>
                                     @endforeach
                                 </select>
                             </div>
                         @else
+                            <input type="hidden" name="start_time" value="{{ old('start_time', $defaultStartTime) }}" data-start-time-input>
+                            <input type="hidden" name="end_time" value="{{ old('end_time', $defaultEndTime) }}" data-end-time-input>
+
                             <div>
                                 <label for="court_select" class="mb-1.5 block text-sm font-medium text-ink">Lapangan</label>
-                                <select id="court_select"
+                                <select id="court_select" name="court_id" required
                                         class="h-11 w-full rounded-control border border-line bg-white px-3 text-sm text-ink transition-[border-color,box-shadow] duration-150 hover:border-forest/45 focus:border-forest focus:ring-3 focus:ring-forest/15 focus:outline-none">
                                     @foreach ($venue['courts'] as $court)
-                                        <option data-price="Rp{{ number_format($court['price'], 0, ',', '.') }}" data-unit="jam">
+                                        <option value="{{ $court['id'] }}" data-price="Rp{{ number_format($court['price'], 0, ',', '.') }}" data-unit="jam">
                                             {{ $court['name'] }}
                                         </option>
                                     @endforeach
                                 </select>
                             </div>
                             <div>
-                                <label for="slot_select" class="mb-1.5 block text-sm font-medium text-ink">Jam main (contoh)</label>
+                                <label for="slot_select" class="mb-1.5 block text-sm font-medium text-ink">Jam main</label>
                                 <select id="slot_select"
                                         class="h-11 w-full rounded-control border border-line bg-white px-3 text-sm text-ink transition-[border-color,box-shadow] duration-150 hover:border-forest/45 focus:border-forest focus:ring-3 focus:ring-forest/15 focus:outline-none">
                                     @foreach ($slots as $slot)
-                                        @if ($slot['avail'])
-                                            <option value="{{ $slot['label'] }}" @selected($slot['label'] === $defaultSlot)>{{ $slot['label'] }} WIB (1 jam)</option>
+                                        @if ($slot['available'])
+                                            <option value="{{ $slot['label'] }}"
+                                                    data-start-time="{{ $slot['start_time'] }}"
+                                                    data-end-time="{{ $slot['end_time'] }}"
+                                                    @selected($slot['label'] === $defaultSlot)>
+                                                {{ $slot['label'] }} WIB (1 jam)
+                                            </option>
                                         @endif
                                     @endforeach
                                 </select>
                             </div>
                         @endif
 
-                        <div data-demo-error hidden>
-                            <x-ui.alert tone="danger">Pilih tanggal terlebih dahulu sebelum melanjutkan.</x-ui.alert>
-                        </div>
-                        <div data-demo-feedback hidden>
-                            <x-ui.alert tone="success" title="Pratinjau pemesanan">
-                                Alur checkout &amp; pembayaran manual akan aktif pada tahap backend. Lihat <a href="{{ url('/customer/bookings/SS-20261212-0603') }}" class="font-semibold underline">contoh detail booking</a>.
-                            </x-ui.alert>
-                        </div>
-
                         <div class="pt-1 space-y-2.5">
-                            <x-ui.button type="submit" variant="primary" size="lg" class="w-full">
-                                {{ $isGym ? 'Lanjutkan Pilih Paket' : 'Pesan Lapangan Sekarang' }}
-                                <x-ui.icon name="arrow-right" size="size-4" />
-                            </x-ui.button>
+                            @auth
+                                @if (auth()->user()->isCustomer())
+                                    <x-ui.button type="submit" variant="primary" size="lg" class="w-full">
+                                        {{ $isGym ? 'Pesan Paket Sekarang' : 'Pesan Lapangan Sekarang' }}
+                                        <x-ui.icon name="arrow-right" size="size-4" />
+                                    </x-ui.button>
+                                @else
+                                    <x-ui.alert tone="info">Masuk dengan akun customer untuk melakukan reservasi.</x-ui.alert>
+                                @endif
+                            @else
+                                <x-ui.button href="{{ route('login') }}" variant="primary" size="lg" class="w-full">
+                                    Masuk untuk Memesan
+                                    <x-ui.icon name="arrow-right" size="size-4" />
+                                </x-ui.button>
+                            @endauth
                             <x-ui.button href="{{ url('/cara-kerja') }}" variant="ghost" size="sm" class="w-full">
                                 Pelajari cara pembayaran manual
                             </x-ui.button>

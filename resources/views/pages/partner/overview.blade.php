@@ -2,7 +2,7 @@
 
 @section('title', 'Ringkasan Mitra')
 @section('page_title', 'Ringkasan Mitra Venue')
-@section('page_subtitle', 'Pantau performa venue, jadwal lapangan, dan status pemesanan (data contoh).')
+@section('page_subtitle', 'Pantau performa venue, jadwal lapangan, dan status pemesanan secara real-time.')
 
 @section('header_actions')
     <x-ui.button href="{{ url('/partner/venues') }}" variant="primary" size="sm">
@@ -36,10 +36,10 @@
     @endif
 
     <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <x-ui.stat label="Total Venue" value="3" meta="2 disetujui · 1 menunggu review" />
-        <x-ui.stat label="Lapangan &amp; Paket" value="11" meta="8 lapangan + 3 paket gym" />
-        <x-ui.stat label="Booking Bulan Ini" value="48" meta="+12% dibanding bulan lalu (contoh)" />
-        <x-ui.stat label="Estimasi Pendapatan" value="Rp14.850.000" meta="Data contoh — bukan transaksi nyata" accent />
+        <x-ui.stat label="Total Venue" :value="$stats['venues'] ?? 0" meta="Terdaftar di akun mitra" />
+        <x-ui.stat label="Total Lapangan" :value="$stats['courts'] ?? 0" meta="Semua venue milikmu" />
+        <x-ui.stat label="Total Booking" :value="$stats['total_bookings'] ?? 0" :meta="($stats['pending_verification'] ?? 0) . ' menunggu verifikasi'" />
+        <x-ui.stat label="Pendapatan Terverifikasi" :value="'Rp' . number_format($stats['verified_revenue'] ?? 0, 0, ',', '.')" meta="Pembayaran berstatus verified" accent />
     </section>
 
     <div class="mt-8 grid gap-6 lg:grid-cols-[1.45fr_0.85fr]">
@@ -61,22 +61,30 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-line">
-                        @foreach ([
-                            ['Raka Pratama', 'SS-20261209-0412', 'Lapangan A (Futsal)', '9 Des · 19.00-21.00', 'Terkonfirmasi', 'success'],
-                            ['Dina Kartika', 'SS-20261210-0488', 'Daily Pass (Gym)', '10 Des · Akses Harian', 'Menunggu Verifikasi', 'warning'],
-                            ['Bima Saputra', 'SS-20261211-0518', 'Pitch 1 (Mini Soccer)', '11 Des · 20.00-21.00', 'Menunggu Verifikasi', 'warning'],
-                            ['Taufik Hidayat', 'SS-20261212-0601', 'Lapangan B (Futsal)', '12 Des · 16.00-17.00', 'Menunggu Bayar', 'info'],
-                        ] as [$cust, $code, $fac, $sched, $st, $tone])
+                        @forelse ($recentBookings ?? [] as $b)
+                            @php
+                                $tone = match($b['status']) {
+                                    'confirmed' => 'success',
+                                    'waiting_verification' => 'warning',
+                                    'waiting_payment' => 'info',
+                                    'rejected', 'cancelled' => 'danger',
+                                    default => 'neutral',
+                                };
+                            @endphp
                             <tr>
                                 <td class="py-3.5 pr-3">
-                                    <p class="font-semibold text-deep">{{ $cust }}</p>
-                                    <p class="font-mono text-xs text-muted">{{ $code }}</p>
+                                    <p class="font-semibold text-deep">{{ $b['customer'] }}</p>
+                                    <p class="font-mono text-xs text-muted">{{ $b['code'] }}</p>
                                 </td>
-                                <td class="py-3.5 pr-3 text-ink">{{ $fac }}</td>
-                                <td class="py-3.5 pr-3 text-muted">{{ $sched }}</td>
-                                <td class="py-3.5"><x-ui.badge :tone="$tone">{{ $st }}</x-ui.badge></td>
+                                <td class="py-3.5 pr-3 text-ink">{{ $b['venue'] }} · {{ $b['court'] }}</td>
+                                <td class="py-3.5 pr-3 text-muted">{{ $b['date'] }} · {{ $b['time'] }}</td>
+                                <td class="py-3.5"><x-ui.badge :tone="$tone">{{ $b['status_label'] }}</x-ui.badge></td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="4" class="py-6 text-center text-sm text-muted">Belum ada pemesanan untuk venue milikmu.</td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>

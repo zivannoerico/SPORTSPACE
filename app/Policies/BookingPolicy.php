@@ -33,7 +33,7 @@ class BookingPolicy
     {
         return $user->isCustomer()
             && $booking->customer_id === $user->id
-            && $booking->status === 'pending_payment';
+            && in_array($booking->status, ['pending_payment', 'rejected'], true);
     }
 
     public function cancel(User $user, Booking $booking): bool

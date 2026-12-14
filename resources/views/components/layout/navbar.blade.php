@@ -5,6 +5,14 @@
         ['label' => 'Cara Kerja', 'href' => url('/cara-kerja'), 'active' => request()->is('cara-kerja')],
         ['label' => 'Untuk Mitra', 'href' => url('/mitra'), 'active' => request()->is('mitra')],
     ];
+
+    $dashboardUrl = auth()->check()
+        ? match (auth()->user()->role) {
+            'super_admin' => route('admin.overview'),
+            'partner' => route('partner.overview'),
+            default => route('customer.overview'),
+        }
+        : route('login');
 @endphp
 
 <header data-navbar class="sticky top-0 z-40 border-b border-transparent bg-paper/95 backdrop-blur transition-[border-color,box-shadow] duration-200 data-[scrolled]:border-line data-[scrolled]:shadow-[0_6px_24px_-18px_rgba(20,37,31,0.35)]">
@@ -22,8 +30,16 @@
         </nav>
 
         <div class="hidden items-center gap-2 lg:flex">
-            <x-ui.button href="{{ url('/login') }}" variant="ghost" size="sm">Login</x-ui.button>
-            <x-ui.button href="{{ url('/register') }}" variant="primary" size="sm">Daftar</x-ui.button>
+            @auth
+                <x-ui.button href="{{ $dashboardUrl }}" variant="primary" size="sm">Dashboard</x-ui.button>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <x-ui.button type="submit" variant="ghost" size="sm">Keluar</x-ui.button>
+                </form>
+            @else
+                <x-ui.button href="{{ url('/login') }}" variant="ghost" size="sm">Login</x-ui.button>
+                <x-ui.button href="{{ url('/register') }}" variant="primary" size="sm">Daftar</x-ui.button>
+            @endauth
         </div>
 
         <button type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Buka menu"
@@ -41,8 +57,16 @@
                 </a>
             @endforeach
             <div class="mt-3 grid grid-cols-2 gap-3">
-                <x-ui.button href="{{ url('/login') }}" variant="outline">Login</x-ui.button>
-                <x-ui.button href="{{ url('/register') }}" variant="primary">Daftar</x-ui.button>
+                @auth
+                    <x-ui.button href="{{ $dashboardUrl }}" variant="primary">Dashboard</x-ui.button>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <x-ui.button type="submit" variant="outline" class="w-full">Keluar</x-ui.button>
+                    </form>
+                @else
+                    <x-ui.button href="{{ url('/login') }}" variant="outline">Login</x-ui.button>
+                    <x-ui.button href="{{ url('/register') }}" variant="primary">Daftar</x-ui.button>
+                @endauth
             </div>
         </nav>
     </div>

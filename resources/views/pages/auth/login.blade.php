@@ -76,13 +76,4 @@
             <a href="{{ url('/login/mitra') }}" class="font-semibold text-forest transition-colors hover:text-deep">Masuk sebagai Mitra &rarr;</a>
         </p>
     </div>
-
-    <div class="mt-6 rounded-panel border border-line bg-white p-4">
-        <p class="text-[11px] font-semibold tracking-wider text-muted uppercase">Pratinjau Dashboard (Demo UI)</p>
-        <div class="mt-2.5 flex flex-wrap gap-2">
-            <x-ui.button href="{{ url('/customer') }}" variant="outline" size="sm">Customer</x-ui.button>
-            <x-ui.button href="{{ url('/partner') }}" variant="outline" size="sm">Mitra Venue</x-ui.button>
-            <x-ui.button href="{{ url('/admin') }}" variant="outline" size="sm">Super Admin</x-ui.button>
-        </div>
-    </div>
 @endsection

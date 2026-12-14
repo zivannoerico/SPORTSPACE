@@ -17,66 +17,75 @@
     <section class="page-section pt-8 sm:pt-12" data-catalog>
         <div class="page-container">
             {{-- Filter & Search Bar --}}
-            <div class="rounded-panel border border-line bg-white p-4 sm:p-5">
+            @php
+                $f = $filters ?? ['q' => '', 'sport' => 'semua', 'city' => 'semua', 'price' => 'semua', 'sort' => 'rekomendasi'];
+            @endphp
+            <form method="GET" action="{{ route('venues.index') }}" data-cat-form class="rounded-panel border border-line bg-white p-4 sm:p-5">
+                <input type="hidden" name="sport" value="{{ $f['sport'] }}" data-cat-sport-input>
                 <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
                     <div>
                         <label for="cat-search" class="mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase">Cari venue atau area</label>
                         <div class="relative">
                             <x-ui.icon name="search" size="size-4" class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
-                            <input id="cat-search" data-cat-search type="search" placeholder="Nama venue atau kecamatan di Banyuwangi..."
+                            <input id="cat-search" name="q" value="{{ $f['q'] }}" data-cat-search type="search" placeholder="Nama venue atau kecamatan di Banyuwangi..."
                                    class="h-11 w-full rounded-control border border-line bg-paper pr-3.5 pl-10 text-sm text-ink placeholder:text-muted/70 focus:border-forest">
                         </div>
                     </div>
 
                     <div>
                         <label for="cat-city" class="mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase">Wilayah Banyuwangi</label>
-                        <select id="cat-city" data-cat-city class="h-11 w-full rounded-control border border-line bg-paper px-3 text-sm text-ink focus:border-forest">
-                            <option value="semua">Semua Wilayah Banyuwangi</option>
+                        <select id="cat-city" name="city" data-cat-city class="h-11 w-full rounded-control border border-line bg-paper px-3 text-sm text-ink focus:border-forest">
+                            <option value="semua" @selected($f['city'] === 'semua')>Semua Wilayah Banyuwangi</option>
                             @foreach ($cities as $city)
-                                <option value="{{ $city }}">{{ $city }}</option>
+                                <option value="{{ $city }}" @selected($f['city'] === $city)>{{ $city }}</option>
                             @endforeach
                         </select>
                     </div>
 
                     <div>
                         <label for="cat-price" class="mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase">Rentang harga</label>
-                        <select id="cat-price" data-cat-price class="h-11 w-full rounded-control border border-line bg-paper px-3 text-sm text-ink focus:border-forest">
-                            <option value="semua">Semua harga</option>
-                            <option value="under100">Di bawah Rp100.000</option>
-                            <option value="100to200">Rp100.000 - Rp200.000</option>
-                            <option value="over200">Di atas Rp200.000</option>
+                        <select id="cat-price" name="price" data-cat-price class="h-11 w-full rounded-control border border-line bg-paper px-3 text-sm text-ink focus:border-forest">
+                            <option value="semua" @selected($f['price'] === 'semua')>Semua harga</option>
+                            <option value="under100" @selected($f['price'] === 'under100')>Di bawah Rp100.000</option>
+                            <option value="100to200" @selected($f['price'] === '100to200')>Rp100.000 - Rp200.000</option>
+                            <option value="over200" @selected($f['price'] === 'over200')>Di atas Rp200.000</option>
                         </select>
                     </div>
 
                     <div>
                         <label for="cat-sort" class="mb-1.5 block text-xs font-semibold tracking-wide text-muted uppercase">Urutkan</label>
-                        <select id="cat-sort" data-cat-sort class="h-11 w-full rounded-control border border-line bg-paper px-3 text-sm text-ink focus:border-forest">
-                            <option value="rekomendasi">Rekomendasi</option>
-                            <option value="termurah">Harga terendah</option>
-                            <option value="termahal">Harga tertinggi</option>
-                            <option value="rating">Rating tertinggi</option>
+                        <select id="cat-sort" name="sort" data-cat-sort class="h-11 w-full rounded-control border border-line bg-paper px-3 text-sm text-ink focus:border-forest">
+                            <option value="rekomendasi" @selected($f['sort'] === 'rekomendasi')>Rekomendasi</option>
+                            <option value="termurah" @selected($f['sort'] === 'termurah')>Harga terendah</option>
+                            <option value="termahal" @selected($f['sort'] === 'termahal')>Harga tertinggi</option>
+                            <option value="rating" @selected($f['sort'] === 'rating')>Rating tertinggi</option>
                         </select>
                     </div>
                 </div>
 
                 {{-- 5 Sport Category Chips --}}
-                <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4" role="group" aria-label="Filter kategori olahraga">
-                    <button type="button" data-cat-sport="semua" aria-pressed="true"
-                            class="inline-flex h-9 items-center gap-1.5 rounded-full border border-deep/20 px-4 text-sm font-medium text-deep transition-colors hover:border-deep data-[active=true]:border-deep data-[active=true]:bg-deep data-[active=true]:text-paper">
-                        Semua Olahraga
-                    </button>
-                    @foreach ($sports as $key => $sport)
-                        <button type="button" data-cat-sport="{{ $key }}" aria-pressed="false"
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter kategori olahraga">
+                        <button type="button" data-cat-sport="semua" data-active="{{ $f['sport'] === 'semua' ? 'true' : 'false' }}" aria-pressed="{{ $f['sport'] === 'semua' ? 'true' : 'false' }}"
                                 class="inline-flex h-9 items-center gap-1.5 rounded-full border border-deep/20 px-4 text-sm font-medium text-deep transition-colors hover:border-deep data-[active=true]:border-deep data-[active=true]:bg-deep data-[active=true]:text-paper">
-                            <x-ui.icon :name="$sport['icon']" size="size-4" /> {{ $sport['name'] }}
+                            Semua Olahraga
                         </button>
-                    @endforeach
+                        @foreach ($sports as $key => $sport)
+                            <button type="button" data-cat-sport="{{ $key }}" data-active="{{ $f['sport'] === $key ? 'true' : 'false' }}" aria-pressed="{{ $f['sport'] === $key ? 'true' : 'false' }}"
+                                    class="inline-flex h-9 items-center gap-1.5 rounded-full border border-deep/20 px-4 text-sm font-medium text-deep transition-colors hover:border-deep data-[active=true]:border-deep data-[active=true]:bg-deep data-[active=true]:text-paper">
+                                <x-ui.icon :name="$sport['icon']" size="size-4" /> {{ $sport['name'] }}
+                            </button>
+                        @endforeach
+                    </div>
+                    <x-ui.button type="submit" variant="primary" size="sm">Terapkan Filter</x-ui.button>
                 </div>
-            </div>
+            </form>
 
             <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <p class="t-meta" data-cat-status aria-live="polite"></p>
-                <p class="t-meta text-xs">Data contoh untuk pratinjau katalog — gym menggunakan skema akses harian/membership.</p>
+                <p class="t-meta" data-cat-status aria-live="polite">
+                    Menampilkan {{ count($venues) }} venue{{ isset($paginator) ? ' (total ' . $paginator->total() . ' venue)' : '' }}
+                </p>
+                <a href="{{ route('venues.index') }}" class="text-xs font-medium text-forest hover:underline">Reset filter</a>
             </div>
 
             {{-- Listing Grid --}}
@@ -137,14 +146,18 @@
             </div>
 
             {{-- Empty State --}}
-            <div data-cat-empty hidden class="mt-6">
+            <div data-cat-empty @if(count($venues) > 0) hidden @endif class="mt-6">
                 <x-ui.empty-state title="Tidak ada venue yang cocok" description="Coba ubah kata kunci pencarian, wilayah Banyuwangi, atau rentang harga yang dipilih.">
-                    <x-ui.button type="button" variant="outline" size="sm" data-cat-reset>Reset semua filter</x-ui.button>
+                    <x-ui.button href="{{ route('venues.index') }}" variant="outline" size="sm">Reset semua filter</x-ui.button>
                 </x-ui.empty-state>
             </div>
 
             {{-- Pagination UI --}}
-            <x-ui.pagination :current="1" :total="3" />
+            @if (isset($paginator))
+                <x-ui.pagination :paginator="$paginator" />
+            @else
+                <x-ui.pagination :current="1" :total="3" />
+            @endif
         </div>
     </section>
 @endsection

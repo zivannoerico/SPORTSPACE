@@ -3,86 +3,27 @@
  * for /venues and /venues/{slug}.
  */
 export function initVenueCatalog() {
-    // 1. /venues catalog filters + sorting + pagination demo
+    // 1. /venues catalog filters + sorting (server-side GET form)
     const catalog = document.querySelector('[data-catalog]');
     if (catalog) {
-        const search = catalog.querySelector('[data-cat-search]');
+        const form = catalog.querySelector('[data-cat-form]');
+        const sportInput = catalog.querySelector('[data-cat-sport-input]');
         const city = catalog.querySelector('[data-cat-city]');
         const price = catalog.querySelector('[data-cat-price]');
         const sort = catalog.querySelector('[data-cat-sort]');
         const chips = [...catalog.querySelectorAll('[data-cat-sport]')];
-        const grid = catalog.querySelector('[data-cat-grid]');
-        const cards = [...catalog.querySelectorAll('[data-cat-item]')];
-        const status = catalog.querySelector('[data-cat-status]');
-        const empty = catalog.querySelector('[data-cat-empty]');
-        const resetBtn = catalog.querySelector('[data-cat-reset]');
 
-        let selectedSport = new URLSearchParams(window.location.search).get('sport') || 'semua';
+        const submitCatalog = () => form?.submit();
 
-        const apply = () => {
-            const q = (search?.value || '').trim().toLowerCase();
-            const cityVal = city?.value || 'semua';
-            const priceVal = price?.value || 'semua';
-            const sortVal = sort?.value || 'rekomendasi';
-
-            const matched = cards.filter((card) => {
-                const name = (card.dataset.name || '').toLowerCase();
-                const loc = (card.dataset.location || '').toLowerCase();
-                const sp = card.dataset.sport;
-                const ct = card.dataset.city;
-                const pr = Number(card.dataset.price || 0);
-
-                if (q && !name.includes(q) && !loc.includes(q)) return false;
-                if (selectedSport !== 'semua' && sp !== selectedSport) return false;
-                if (cityVal !== 'semua' && ct !== cityVal) return false;
-                if (priceVal === 'under100' && pr >= 100000) return false;
-                if (priceVal === '100to200' && (pr < 100000 || pr > 200000)) return false;
-                if (priceVal === 'over200' && pr <= 200000) return false;
-                return true;
-            });
-
-            if (sortVal === 'termurah') matched.sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
-            if (sortVal === 'termahal') matched.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
-            if (sortVal === 'rating') matched.sort((a, b) => Number(b.dataset.rating) - Number(a.dataset.rating));
-
-            cards.forEach((c) => {
-                c.hidden = true;
-            });
-            matched.forEach((c) => {
-                c.hidden = false;
-                grid?.appendChild(c);
-            });
-
-            chips.forEach((chip) => {
-                const active = chip.dataset.catSport === selectedSport;
-                chip.dataset.active = String(active);
-                chip.setAttribute('aria-pressed', String(active));
-            });
-
-            if (status) status.textContent = `Menampilkan ${matched.length} dari ${cards.length} venue contoh`;
-            if (empty) empty.hidden = matched.length !== 0;
-        };
-
-        search?.addEventListener('input', apply);
-        city?.addEventListener('change', apply);
-        price?.addEventListener('change', apply);
-        sort?.addEventListener('change', apply);
+        city?.addEventListener('change', submitCatalog);
+        price?.addEventListener('change', submitCatalog);
+        sort?.addEventListener('change', submitCatalog);
         chips.forEach((chip) => {
             chip.addEventListener('click', () => {
-                selectedSport = chip.dataset.catSport;
-                apply();
+                if (sportInput) sportInput.value = chip.dataset.catSport || 'semua';
+                submitCatalog();
             });
         });
-        resetBtn?.addEventListener('click', () => {
-            selectedSport = 'semua';
-            if (search) search.value = '';
-            if (city) city.value = 'semua';
-            if (price) price.value = 'semua';
-            if (sort) sort.value = 'rekomendasi';
-            apply();
-        });
-
-        apply();
     }
 
     // 2. /venues/{slug} gallery switcher
@@ -150,45 +91,122 @@ export function initVenueCatalog() {
         });
     }
 
-    // 4. /venues/{slug} time-slot selection sync
-    const slotBtns = [...document.querySelectorAll('[data-time-slot]')];
+    // 4. /venues/{slug} time-slot selection & live availability fetch
+    const slotGrid = document.querySelector('[data-slot-grid]');
     const slotSelect = document.getElementById('slot_select');
+    const startTimeInput = document.querySelector('[data-start-time-input]');
+    const endTimeInput = document.querySelector('[data-end-time-input]');
+    const availabilityRoot = document.querySelector('[data-availability-root]');
+    const schedDate = document.querySelector('[data-schedule-date]');
+    const sideDate = document.getElementById('booking_date');
 
     const applySlotSelection = (slotValue) => {
+        const slotBtns = [...document.querySelectorAll('[data-time-slot]')];
         slotBtns.forEach((btn) => {
             const active = btn.dataset.timeSlot === slotValue;
             btn.dataset.selected = String(active);
             btn.setAttribute('aria-pressed', String(active));
             const sub = btn.querySelector('span:last-child');
             if (sub) sub.textContent = active ? 'Dipilih' : 'Tersedia';
+            if (active) {
+                if (startTimeInput) startTimeInput.value = btn.dataset.startTime || '';
+                if (endTimeInput) endTimeInput.value = btn.dataset.endTime || '';
+            }
         });
-        if (slotSelect) slotSelect.value = slotValue;
+        if (slotSelect) {
+            slotSelect.value = slotValue;
+            const opt = slotSelect.selectedOptions[0];
+            if (opt) {
+                if (startTimeInput && opt.dataset.startTime) startTimeInput.value = opt.dataset.startTime;
+                if (endTimeInput && opt.dataset.endTime) endTimeInput.value = opt.dataset.endTime;
+            }
+        }
     };
 
-    if (slotBtns.length) {
-        slotBtns.forEach((btn) => {
+    const bindSlotButtons = () => {
+        document.querySelectorAll('[data-time-slot]').forEach((btn) => {
             btn.addEventListener('click', () => applySlotSelection(btn.dataset.timeSlot));
         });
-        slotSelect?.addEventListener('change', () => applySlotSelection(slotSelect.value));
-    }
+    };
 
-    // 5. /venues/{slug} schedule date <-> sidebar booking_date sync
-    const schedDate = document.querySelector('[data-schedule-date]');
-    const sideDate = document.getElementById('booking_date');
+    bindSlotButtons();
+    slotSelect?.addEventListener('change', () => applySlotSelection(slotSelect.value));
+
+    const refreshAvailability = async () => {
+        const url = availabilityRoot?.dataset.availabilityUrl;
+        const courtId = document.getElementById('court_select')?.value;
+        const dateVal = schedDate?.value || sideDate?.value;
+        if (!url || !courtId || !dateVal || !slotGrid) return;
+
+        try {
+            const res = await fetch(`${url}?court_id=${encodeURIComponent(courtId)}&date=${encodeURIComponent(dateVal)}`, {
+                headers: { Accept: 'application/json' },
+            });
+            if (!res.ok) return;
+            const data = await res.json();
+            const slots = data.slots || [];
+
+            if (!slots.length) {
+                slotGrid.innerHTML = '<p class="col-span-full text-sm text-muted">Venue tutup atau belum memiliki jadwal operasional pada tanggal ini.</p>';
+                if (slotSelect) slotSelect.innerHTML = '';
+                if (startTimeInput) startTimeInput.value = '';
+                if (endTimeInput) endTimeInput.value = '';
+                return;
+            }
+
+            const firstAvail = slots.find((s) => s.available);
+            slotGrid.innerHTML = slots
+                .map((slot) => {
+                    if (slot.available) {
+                        const selected = firstAvail && slot.label === firstAvail.label;
+                        return `<button type="button" data-time-slot="${slot.label}" data-start-time="${slot.start_time}" data-end-time="${slot.end_time}" data-selected="${selected}" aria-pressed="${selected}" class="group flex flex-col items-center justify-center rounded-control border px-3 py-3 text-center transition-all duration-150 focus-visible:outline-forest border-line bg-white text-deep hover:border-forest hover:bg-sport/15 data-[selected=true]:border-deep data-[selected=true]:bg-deep data-[selected=true]:text-paper"><span class="text-sm font-semibold tabular-nums">${slot.label}</span><span class="mt-0.5 text-[11px] font-medium text-forest group-data-[selected=true]:text-sport">${selected ? 'Dipilih' : 'Tersedia'}</span></button>`;
+                    }
+                    const reasonLabel = slot.reason === 'blocked' ? 'Diblokir' : slot.reason === 'past' ? 'Lewat' : 'Terisi';
+                    return `<div aria-disabled="true" class="flex cursor-not-allowed flex-col items-center justify-center rounded-control border border-line/80 bg-mist/80 px-3 py-3 text-center text-muted"><span class="text-sm font-medium tabular-nums opacity-75">${slot.label}</span><span class="mt-0.5 text-[11px] font-medium opacity-80">${reasonLabel}</span></div>`;
+                })
+                .join('');
+
+            if (slotSelect) {
+                slotSelect.innerHTML = slots
+                    .filter((s) => s.available)
+                    .map((s) => `<option value="${s.label}" data-start-time="${s.start_time}" data-end-time="${s.end_time}">${s.label} WIB (1 jam)</option>`)
+                    .join('');
+            }
+
+            bindSlotButtons();
+            if (firstAvail) {
+                applySlotSelection(firstAvail.label);
+            } else {
+                if (startTimeInput) startTimeInput.value = '';
+                if (endTimeInput) endTimeInput.value = '';
+            }
+        } catch (_) {
+            // Keep existing slots if network request fails
+        }
+    };
+
+    // 5. /venues/{slug} schedule date <-> sidebar booking_date & court sync
     if (schedDate && sideDate) {
-        const now = new Date();
-        const pad = (n) => String(n).padStart(2, '0');
-        const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-        schedDate.min = today;
-        sideDate.min = today;
-        if (!schedDate.value) schedDate.value = today;
-        if (!sideDate.value) sideDate.value = today;
+        if (!schedDate.value && sideDate.value) {
+            schedDate.value = sideDate.value;
+        } else if (!sideDate.value && schedDate.value) {
+            sideDate.value = schedDate.value;
+        }
 
         schedDate.addEventListener('change', () => {
             sideDate.value = schedDate.value;
+            refreshAvailability();
         });
         sideDate.addEventListener('change', () => {
             schedDate.value = sideDate.value;
+            refreshAvailability();
         });
+    }
+
+    if (optionBtns.length && availabilityRoot) {
+        optionBtns.forEach((btn) => {
+            btn.addEventListener('click', refreshAvailability);
+        });
+        sidebarSelect?.addEventListener('change', refreshAvailability);
     }
 }
